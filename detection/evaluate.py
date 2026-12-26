@@ -41,7 +41,7 @@ def evaluate(SS, rot, mar):
     cal_seqs = [X([w for w, _ in L]) for s, L in rep(b) if s['kind'] == 'benign']
     lab = lambda sess: [(w, s['name']) for s, L in sess for w, y in L if y == 1 and s['kind'] == 'attack']
     tr = lab(rep(a) + rep(b)); te = lab(rep(c)); Xtr = X([w for w, _ in tr]); ytr = np.array([n for _, n in tr]); Xte_a = X([w for w, _ in te]); yte_a = np.array([n for _, n in te])
-    Xte, yte = stack(rep(c)); Xm = [X([w for w, _ in L]) for _, L in mar]
+    Xte, yte = stack(rep(c)); Xm = [X([w for w, _ in L]) for _, L in mar if len(L) > 5]
     t0 = time.time(); M = dict(v1=V1(fit_b, cal_b, Xtr, ytr)); t1 = time.time(); M['v2'] = V2(fit_b, cal_b, cal_seqs, Xtr, ytr); t2 = time.time()
     R = dict(rot=rot, n_fit=len(fit_b), n_cal=len(cal_b), n_test=len(yte), mar_min=sum(s['t1'] - s['t0'] for s, _ in mar) / 60, fit_s=dict(v1=t1 - t0, v2=t2 - t1))
     for k, m in M.items():
@@ -62,7 +62,7 @@ def evaluate(SS, rot, mar):
         e['conf_benign_test'] = sum(v.get('conf', 0) for v in PT.values())
         pred = m.clf.predict(Xte_a); e['attr_acc'] = float(np.mean(pred == yte_a)); e['attr_unknown'] = float(np.mean(pred == 'unknown'))
         lo = {}
-        for fam in sorted(set(ytr)):
+        for fam in sorted(set(ytr) & set(yte_a)):
             keep = ytr != fam; c2 = RF06(Xtr[keep], ytr[keep]) if k == 'v1' else OOBConformalRF(Xtr[keep], ytr[keep]); pr = c2.predict(Xte_a[yte_a == fam])
             lo[fam] = dict(unknown=float(np.mean(pr == 'unknown')), wrong=float(np.mean(pr != 'unknown')))
         e['lofo'] = lo; e['lofo_unknown_mean'] = float(np.mean([v['unknown'] for v in lo.values()]))
