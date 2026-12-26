@@ -3,13 +3,13 @@
 v1: one-class detectors fitted on benign windows, inductive conformal p-values from one pooled calibration set,
     Cauchy combination of GMM and COPOD, a window is flagged when p <= alpha, an attack is confirmed when three of
     the last four windows are flagged; random-forest attribution with a fixed probability threshold of 0.6.
-v2: (1) Mondrian conformal p-values: calibration scores are kept per load regime, so that a window is compared only
-        with benign windows of similar traffic volume (exchangeability within the regime);
-    (2) generalized-Pareto tail extension: scores beyond the calibration range receive p-values below 1/(n+1)
+v2: (1) generalized-Pareto tail extension: scores beyond the calibration range receive p-values below 1/(n+1)
         estimated from the tail of the calibration scores, which leaves every decision at alpha >= 1/(n+1) unchanged;
+    (2) Cauchy combination of GMM, COPOD and kNN;
     (3) CUSUM confirmation on the evidence -log10 p, with the threshold set on calibration data only;
-    (4) open-set attribution with class-conditional conformal p-values computed from out-of-bag probabilities of a
-        random forest trained on jitter-augmented windows; a window is 'unknown' when no family reaches epsilon.
+    (4) random-forest attribution trained on jitter-augmented windows (threshold 0.6 as in v1).
+    Evaluated and rejected in the ablation: Mondrian (per-load-regime) calibration and class-conditional conformal
+    attribution from out-of-bag probabilities (OOBConformalRF).
 """
 import numpy as np, warnings
 from scipy.stats import genpareto
@@ -45,15 +45,17 @@ class Conformal:
         sc = s.d.score(X); return (1 + s.n - np.searchsorted(s.cal, sc, side='left')) / (s.n + 1)
 
 def regime(X, cut):
-    """load regime of a window from its received-packet rate (column 0 is log1p of packets per second)"""
-    return (X[:, 0] > cut).astype(int)
+    """load regime of a window from its received-packet rate (column 0 is log1p of packets per second); cut=None: one regime"""
+    return np.zeros(len(X), int) if cut is None else (X[:, 0] > cut).astype(int)
 
 class MondrianEVT:
     """v2: Mondrian (per-regime) conformal p-values with a generalized-Pareto extension beyond the calibration range"""
     def __init__(s, det, Xcal, cut, tail=0.15):
         s.d = det; s.cut = cut; sc = det.score(Xcal); r = regime(Xcal, cut); s.cal = {}; s.gp = {}
         for g in (0, 1):
-            c = np.sort(sc[r == g]); s.cal[g] = c
+            c = np.sort(sc[r == g])
+            if len(c) == 0: continue
+            s.cal[g] = c
             u = c[int((1 - tail) * (len(c) - 1))]; ex = c[c > u] - u               # peaks over the threshold u
             try: xi, _, beta = genpareto.fit(ex, floc=0); s.gp[g] = (u, xi, beta, len(ex) / len(c))
             except Exception: s.gp[g] = None
@@ -61,7 +63,7 @@ class MondrianEVT:
         sc = s.d.score(X); r = regime(X, s.cut); out = np.empty(len(sc))
         for g in (0, 1):
             m = r == g
-            if not m.any(): continue
+            if not m.any() or g not in s.cal: continue
             c = s.cal[g]; n = len(c); p = (1 + n - np.searchsorted(c, sc[m], side='left')) / (n + 1)
             if s.gp[g] is not None:                                                # only scores above every calibration score
                 u, xi, beta, z = s.gp[g]; top = sc[m] > c[-1]
@@ -107,6 +109,10 @@ def augment(X, y, copies=3, seed=0, rate_cols=(0, 1, 2, 3, 5, 6, 7)):
         for c in rate_cols: Z[:, c] = np.log1p(np.expm1(Z[:, c]) * np.exp(f[:, 0]))
         Xs.append(Z); ys.append(y)
     return np.vstack(Xs), np.concatenate(ys)
+
+class RF06Aug(RF06):
+    """v2: the same forest and threshold, trained on jitter-augmented windows"""
+    def __init__(s, X, y): Xa, ya = augment(X, np.asarray(y)); super().__init__(Xa, ya)
 
 class OOBConformalRF:
     """v2: class-conditional conformal p-values from out-of-bag probabilities; 'unknown' when max p < eps"""
