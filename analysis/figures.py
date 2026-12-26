@@ -18,7 +18,7 @@ def fig_admission():
     for k, (m, c, l) in enumerate((('v1', C1, 'Previous (v1)'), ('v2', C2, 'Proposed (v2)'))):
         d = A[m]['detection']; y = [100 * d[a]['refused_integrity'] / d[a]['n'] for a in cls]
         lab(ax[0], ax[0].bar(x + (k - 0.5) * w, y, w, color=c, label=l))
-    ax[0].set_xticks(x); ax[0].set_xticklabels(nm, fontsize=6.5); ax[0].set_ylabel('Images refused by the integrity key (%)'); ax[0].set_ylim(0, 118); ax[0].legend(loc='upper left', ncol=2, fontsize=7)
+    ax[0].set_xticks(x); ax[0].set_xticklabels(nm, fontsize=6.5); ax[0].set_ylabel('Images refused by the integrity key (%)'); ax[0].set_ylim(0, 132); ax[0].legend(loc='upper left', ncol=2, fontsize=7)
     sp = ['hardened', 'default', 'hostpath']
     for k, (m, c) in enumerate((('v1', C1), ('v2', C2))):
         y = [100 * A[m]['spec'][s]['admitted'] / A[m]['spec'][s]['n'] for s in sp]
