@@ -10,10 +10,19 @@ pipeline {
   environment { EBD_DATA = '/work9/data' }
   stages {
     stage('Toolchain') { steps { sh 'gcc -O2 -o workload/synf workload/synf.c' } }
-    stage('Deploy service') { when { expression { params.RECORD } } steps { sh 'python3 response/cluster.py node-a separate' } }
+    stage('Deploy service') {
+      when { expression { params.RECORD } }
+      steps { sh 'python3 response/cluster.py node-a separate' }
+    }
     stage('Telemetry agent') { steps { sh 'sh telemetry/ensure_agent.sh' } }
-    stage('Record sessions') { when { expression { params.RECORD } } steps { sh 'cd workload && python3 sessions.py reps "$REPS"' } }
-    stage('Continuous benign run') { when { expression { params.RECORD } } steps { sh 'cd workload && python3 sessions.py marathon "$BENIGN_MIN" 7' } }
+    stage('Record sessions') {
+      when { expression { params.RECORD } }
+      steps { sh 'cd workload && python3 sessions.py reps "$REPS"' }
+    }
+    stage('Continuous benign run') {
+      when { expression { params.RECORD } }
+      steps { sh 'cd workload && python3 sessions.py marathon "$BENIGN_MIN" 7' }
+    }
     stage('Evaluate detectors') { steps { sh 'python3 detection/evaluate.py' } }
     stage('Archive') { steps { sh 'python3 jenkins/record.py detection' } }
   }
