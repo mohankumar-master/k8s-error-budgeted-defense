@@ -14,6 +14,7 @@ def cells(impl='v2'):
     for E in jl(f'{D}/matrix.jsonl'):
         if E['impl'] != impl: continue
         t0, t1 = E['t_done'] + 5, E['t_end']; c = client(f"{D}/client_m_{E['tag']}.jsonl", t0, t1); r = residue(t0, t1)
+        c['refused'] = client(f"{D}/client_m_{E['tag']}.jsonl", E['t_resp'], t1)['refused']
         out[E['att'], E['response']].append(dict(served=c['served'], refused=c['refused'], ok=E['out'].get('ok'), **r))
     return out
 def summarize(C):

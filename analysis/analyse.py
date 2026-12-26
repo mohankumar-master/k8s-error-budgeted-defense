@@ -30,6 +30,7 @@ def matrix():
     out = {}
     for E in jl(f'{D}/matrix.jsonl'):
         t0, t1 = E['t_done'] + 5, E['t_end']; c = client(f"{D}/client_m_{E['tag']}.jsonl", t0, t1); r = residue(t0, t1)
+        c['refused'] = client(f"{D}/client_m_{E['tag']}.jsonl", E['t_resp'], t1)['refused']          # writes refused from the response on
         out.setdefault(E['impl'], collections.defaultdict(list))[E['att'] + '|' + E['response']].append(dict(served=c['served'], refused=c['refused'], ok=E['out'].get('ok'), err=E['out'].get('err'), **r))
     S = {}
     for impl, C in out.items():
