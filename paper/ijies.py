@@ -17,8 +17,8 @@ def runs(t, sz=None, b=False, i=False):
         elif p.startswith('_{'): p = p[2:-1]; ex = '<w:vertAlign w:val="subscript"/>'
         o += f'<w:r><w:rPr>{F}' + ('<w:b/>' if B else '') + ('<w:i/>' if I else '') + (f'<w:sz w:val="{sz}"/><w:szCs w:val="{sz}"/>' if sz else '') + ex + f'</w:rPr><w:t xml:space="preserve">{esc(p)}</w:t></w:r>'
     return o
-BODY_PPR = '<w:pPr><w:pStyle w:val="ac"/><w:spacing w:after="0" w:line="252" w:lineRule="exact"/><w:ind w:firstLineChars="150" w:firstLine="330"/><w:jc w:val="both"/></w:pPr>'
-E_ = '<w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:p>'
+BODY_PPR = '<w:pPr><w:pStyle w:val="ac"/><w:spacing w:after="0" w:line="240" w:lineRule="exact"/><w:ind w:firstLineChars="150" w:firstLine="330"/><w:jc w:val="both"/></w:pPr>'
+E_ = '<w:p><w:pPr><w:spacing w:after="0" w:line="120" w:lineRule="exact"/></w:pPr></w:p>'
 def P(t): return f'<w:p>{BODY_PPR}{runs(t)}</w:p>'
 def H1(t):
     return ('<w:p><w:pPr><w:pStyle w:val="a3"/><w:keepNext/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="7"/></w:numPr><w:tabs><w:tab w:val="left" w:pos="360"/></w:tabs>'
@@ -27,7 +27,7 @@ def H1(t):
 def H2(t): return f'<w:p><w:pPr><w:keepNext/><w:spacing w:before="120" w:after="60" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/></w:pPr>{runs(t, sz=22, b=True)}</w:p>'
 def HX(t, style='ChapterTitle'):
     return f'<w:p><w:pPr><w:pStyle w:val="{style}"/><w:keepNext/><w:adjustRightInd w:val="0"/><w:snapToGrid w:val="0"/><w:spacing w:before="200" w:after="100"/><w:jc w:val="both"/><w:outlineLvl w:val="0"/></w:pPr>{runs(t, sz=24, b=True)}</w:p>'
-def BUL(t): return f'<w:p><w:pPr><w:spacing w:after="0" w:line="252" w:lineRule="exact"/><w:ind w:left="420" w:hanging="250"/><w:jc w:val="both"/></w:pPr>{runs(t)}</w:p>'
+def BUL(t): return f'<w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="exact"/><w:ind w:left="420" w:hanging="250"/><w:jc w:val="both"/></w:pPr>{runs(t)}</w:p>'
 def EQ(tex, n):
     omml([tex]); m = base.sized(MC[tex])
     return (E_ + '<w:tbl><w:tblPr><w:tblW w:w="9746" w:type="dxa"/><w:tblBorders><w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr>'
@@ -40,7 +40,7 @@ def TABLE(n, title, head, rows, widths, note=None, total=9600):
     def cell(t, w, b=False, bot=False):
         br = '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>' if bot else ''
         return (f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/>' + (f'<w:tcBorders>{br}</w:tcBorders>' if br else '') + '<w:vAlign w:val="center"/></w:tcPr>'
-                f'<w:p><w:pPr><w:spacing w:before="6" w:after="6" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>{runs(str(t), sz=18, b=b)}</w:p></w:tc>')
+                f'<w:p><w:pPr><w:keepNext/><w:spacing w:before="6" w:after="6" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>{runs(str(t), sz=18, b=b)}</w:p></w:tc>')
     x = E_ + CAPT('Table', n, title) + (f'<w:tbl><w:tblPr><w:tblW w:w="{total}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders><w:top w:val="single" w:sz="6" w:space="0" w:color="auto"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="auto"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="50" w:type="dxa"/><w:right w:w="50" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'
         + ''.join(f'<w:gridCol w:w="{w}"/>' for w in W) + '</w:tblGrid>')
     x += '<w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>' + ''.join(cell(h, w, True, bot=True) for h, w in zip(head, W)) + '</w:tr>'
@@ -59,8 +59,8 @@ def FIG(n, path, caption, width_cm=15.5):
            f'<pic:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing>')
     return (E_ + f'<w:p><w:pPr><w:keepNext/><w:spacing w:after="40" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr><w:r>{pic}</w:r></w:p>'
             + f'<w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>{runs(f"Figure {n}. {caption}", sz=20)}</w:p>' + E_)
-def REFP(t): return f'<w:p><w:pPr><w:pStyle w:val="a3"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="9"/></w:numPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:left="346" w:hanging="346"/><w:contextualSpacing w:val="0"/><w:jc w:val="both"/><w:rPr><w:color w:val="auto"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:pPr>{runs(t, sz=22)}</w:p>'
-def TB(t): return f'<w:p><w:pPr><w:pStyle w:val="TextBody"/><w:adjustRightInd w:val="0"/><w:snapToGrid w:val="0"/><w:spacing w:after="0" w:line="252" w:lineRule="exact"/><w:ind w:firstLineChars="150" w:firstLine="330"/><w:jc w:val="both"/></w:pPr>{runs(t, sz=22)}</w:p>'
+def REFP(t): return f'<w:p><w:pPr><w:pStyle w:val="a3"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="9"/></w:numPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:left="346" w:hanging="346"/><w:contextualSpacing w:val="0"/><w:jc w:val="both"/><w:rPr><w:color w:val="auto"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:pPr>{runs(t, sz=20)}</w:p>'
+def TB(t): return f'<w:p><w:pPr><w:pStyle w:val="TextBody"/><w:adjustRightInd w:val="0"/><w:snapToGrid w:val="0"/><w:spacing w:after="0" w:line="240" w:lineRule="exact"/><w:ind w:firstLineChars="150" w:firstLine="330"/><w:jc w:val="both"/></w:pPr>{runs(t, sz=22)}</w:p>'
 def setpara(p, text_runs):
     m = re.match(r'(<w:p[ >].*?</w:pPr>)', p, re.S); return (m.group(1) if m else re.match(r'<w:p[^>]*>', p).group()) + text_runs + '</w:p>'
 def build(out, title, authors_runs, affs, email, abstract, keywords, body):

@@ -1,0 +1,1 @@
+{"policy": "relocate", "seed": 21, "acked": 3632, "final_n": 0, "lost": 3632, "verify": {"n": 0, "ok": true}, "stats": {"drain": false, "head": null, "n": 0, "node": "node-a", "ready": false}}

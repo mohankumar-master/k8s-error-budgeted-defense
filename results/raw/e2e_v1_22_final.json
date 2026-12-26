@@ -1,0 +1,1 @@
+{"policy": "v1", "seed": 22, "acked": 4542, "final_n": 4553, "lost": 0, "verify": {"n": 4553, "ok": true}, "stats": {"drain": false, "head": "e580841d5b3d54345ba9e946b60384a976fd16d1d8c2d60b162d0ca6b4307773", "n": 4553, "node": "node-a", "ready": true}}

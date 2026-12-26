@@ -1,0 +1,1 @@
+{"policy": {"A1_synflood": "isolate", "A2_httpflood": "isolate", "A3_slowconn": "block", "A4_portscan": "rebuild", "A5_miner": "rebuild", "A6_syncrowd": "relocate", "unknown": "block"}}

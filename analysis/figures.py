@@ -13,7 +13,7 @@ def lab(ax, bars, fmt='{:.0f}', dy=1.0, fs=6.5):
 
 def fig_admission():
     A = S['admission']; cls = ['clean', 't1', 't2', 't3', 't4', 't5']; nm = ['Clean\n(false refusal)', 't1 packaged\nbinary', 't2 packaged\nmodule', 't3 unpackaged\nscript', 't4 library\npreload', 't5 binary +\nrewritten record']
-    fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.3), gridspec_kw=dict(width_ratios=[2.3, 1]))
+    fig, ax = plt.subplots(1, 2, figsize=(6.6, 1.8), gridspec_kw=dict(width_ratios=[2.3, 1]))
     x = np.arange(len(cls)); w = 0.38
     for k, (m, c, l) in enumerate((('v1', C1, 'Previous (v1)'), ('v2', C2, 'Proposed (v2)'))):
         d = A[m]['detection']; y = [100 * d[a]['refused_integrity'] / d[a]['n'] for a in cls]
@@ -40,7 +40,7 @@ def fig_calibration():
 
 def fig_detection():
     D = S['detection']; rots = ['123', '231', '312']
-    fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.3), gridspec_kw=dict(width_ratios=[1.6, 1])); x = np.arange(len(FAM)); w = 0.38
+    fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.05), gridspec_kw=dict(width_ratios=[1.6, 1])); x = np.arange(len(FAM)); w = 0.38
     for k, (m, c, l) in enumerate((('v1', C1, 'Previous (v1): 3 of 4 windows'), ('v2', C2, 'Proposed (v2): CUSUM'))):
         ys = np.array([[D[r][m]['per_type'][f]['delay'] if D[r][m]['per_type'][f]['delay'] is not None else np.nan for f in FAM] for r in rots])
         mu, sd = np.nanmean(ys, 0), np.nanstd(ys, 0)
@@ -55,7 +55,7 @@ def fig_detection():
 
 def fig_matrix():
     M = S['matrix']; R = ['none', 'block', 'isolate', 'relocate', 'rebuild']; RN = ['None', 'Block', 'Isolate', 'Relocate', 'Rebuild']
-    fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.6))
+    fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.3))
     for j, (impl, t) in enumerate((('v1', '(a) Previous implementation (v1)'), ('v2', '(b) Proposed implementation (v2)'))):
         Z = np.full((len(FAM), len(R)), np.nan)
         for a, f in enumerate(FAM):
@@ -79,11 +79,11 @@ def e2e_by_policy():
     return out
 def fig_e2e():
     E = e2e_by_policy(); P = [('relocate', C3, 'Relocate always'), ('v1', C1, 'Previous graduated (v1)'), ('v2', C2, 'Proposed (v2)')]
-    fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.4), gridspec_kw=dict(width_ratios=[1.7, 1])); x = np.arange(len(FAM)); w = 0.27
+    fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.1), gridspec_kw=dict(width_ratios=[1.7, 1])); x = np.arange(len(FAM)); w = 0.27
     for k, (p, c, l) in enumerate(P):
         if p not in E: continue
         ys = np.array([[100 * r['per_family'][f]['served'] for f in FAM] for r in E[p]]); b = ax[0].bar(x + (k - 1) * w, ys.mean(0), w, color=c, label=l); lab(ax[0], b, '{:.0f}', 1.0, 5.5)
-    ax[0].set_xticks(x); ax[0].set_xticklabels([FN[f] for f in FAM], fontsize=6.5); ax[0].set_ylabel('Client requests served during attack (%)'); ax[0].set_ylim(0, 119); ax[0].legend(fontsize=6.5, ncol=3, loc='upper left'); ax[0].set_title('(a) Client success per attack family', fontsize=8)
+    ax[0].set_xticks(x); ax[0].set_xticklabels([FN[f] for f in FAM], fontsize=6.5); ax[0].set_ylabel('Client requests served during attack (%)'); ax[0].set_ylim(0, 135); ax[0].legend(fontsize=6.5, ncol=3, loc='upper center'); ax[0].set_title('(a) Client success per attack family', fontsize=8)
     met = [('relocations', 'Relocations'), ('failed', 'Failed\nresponses'), ('refused', 'Refused\nwrites / 50'), ('false_responses', 'Responses\nbetween attacks')]
     x2 = np.arange(len(met))
     for k, (p, c, l) in enumerate(P):

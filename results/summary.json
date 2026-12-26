@@ -1810,38 +1810,539 @@
   "e2e_relocate_21": {
    "policy": "relocate",
    "seed": 21,
-   "attacks": 1,
-   "confirmed": 1,
-   "delay_median": 3.131774663925171,
+   "attacks": 12,
+   "confirmed": 12,
+   "delay_median": 3.058916687965393,
    "delays": [
-    3.13
+    3.13,
+    2.8,
+    2.51,
+    2.25,
+    3.06,
+    3.84,
+    3.02,
+    3.71,
+    4.12,
+    3.83,
+    2.16,
+    3.06
    ],
-   "served_during": 0.0,
-   "served_between": 0,
-   "refused": 0,
-   "writes": 263,
-   "relocations": 0,
+   "served_during": 0.7450392247346562,
+   "served_between": 0.9752179899036255,
+   "refused": 354,
+   "writes": 4411,
+   "relocations": 10,
    "rebuilds": 0,
    "blocks": 0,
    "isolations": 0,
    "nones": 0,
-   "failed": 1,
+   "failed": 2,
    "false_responses": 0,
-   "labels_correct": 0,
+   "labels_correct": 11,
    "per_family": {
     "A3_slowconn": {
      "served": 0.0,
      "actions": [
+      "relocate",
       "relocate"
      ],
      "labels": [
-      "unknown"
+      "unknown",
+      "A3_slowconn"
+     ]
+    },
+    "A1_synflood": {
+     "served": 0.977246325965774,
+     "actions": [
+      "relocate",
+      "relocate"
+     ],
+     "labels": [
+      "A1_synflood",
+      "A1_synflood"
+     ]
+    },
+    "A6_syncrowd": {
+     "served": 0.9847388193366462,
+     "actions": [
+      "relocate",
+      "relocate"
+     ],
+     "labels": [
+      "A6_syncrowd",
+      "A6_syncrowd"
+     ]
+    },
+    "A4_portscan": {
+     "served": 0.9869137954244337,
+     "actions": [
+      "relocate",
+      "relocate"
+     ],
+     "labels": [
+      "A4_portscan",
+      "A4_portscan"
+     ]
+    },
+    "A2_httpflood": {
+     "served": 0.8105789293388559,
+     "actions": [
+      "relocate",
+      "relocate"
+     ],
+     "labels": [
+      "A2_httpflood",
+      "A2_httpflood"
+     ]
+    },
+    "A5_miner": {
+     "served": 0.8873251748251748,
+     "actions": [
+      "relocate",
+      "relocate"
+     ],
+     "labels": [
+      "A5_miner",
+      "A5_miner"
      ]
     }
    },
-   "acked": null,
-   "lost": null,
-   "verify": null
+   "acked": 3632,
+   "lost": 3632,
+   "verify": {
+    "n": 0,
+    "ok": true
+   },
+   "handovers": 10,
+   "handovers_verified": 10
+  },
+  "e2e_v1_21": {
+   "policy": "v1",
+   "seed": 21,
+   "attacks": 12,
+   "confirmed": 11,
+   "delay_median": 3.2297449111938477,
+   "delays": [
+    3.72,
+    2.39,
+    2.25,
+    2.89,
+    2.74,
+    4.41,
+    2.45,
+    3.9,
+    3.3,
+    4.57,
+    3.23
+   ],
+   "served_during": 0.9696052171887737,
+   "served_between": 1.0,
+   "refused": 56,
+   "writes": 4395,
+   "relocations": 3,
+   "rebuilds": 2,
+   "blocks": 6,
+   "isolations": 2,
+   "nones": 0,
+   "failed": 2,
+   "false_responses": 1,
+   "labels_correct": 11,
+   "per_family": {
+    "A3_slowconn": {
+     "served": 0.9159199154349276,
+     "actions": [
+      "block",
+      "block"
+     ],
+     "labels": [
+      "A3_slowconn",
+      "A3_slowconn"
+     ]
+    },
+    "A1_synflood": {
+     "served": 0.9940417080436941,
+     "actions": [
+      "relocate",
+      null
+     ],
+     "labels": [
+      "A1_synflood",
+      null
+     ]
+    },
+    "A6_syncrowd": {
+     "served": 0.9866356819604869,
+     "actions": [
+      "relocate",
+      "relocate"
+     ],
+     "labels": [
+      "A6_syncrowd",
+      "A6_syncrowd"
+     ]
+    },
+    "A4_portscan": {
+     "served": 1.0,
+     "actions": [
+      "block",
+      "block"
+     ],
+     "labels": [
+      "A4_portscan",
+      "A4_portscan"
+     ]
+    },
+    "A2_httpflood": {
+     "served": 0.8797155225726654,
+     "actions": [
+      "block",
+      "block"
+     ],
+     "labels": [
+      "A2_httpflood",
+      "A2_httpflood"
+     ]
+    },
+    "A5_miner": {
+     "served": 0.9403073286052009,
+     "actions": [
+      "rebuild",
+      "rebuild"
+     ],
+     "labels": [
+      "A5_miner",
+      "A5_miner"
+     ]
+    }
+   },
+   "acked": 4918,
+   "lost": 0,
+   "verify": {
+    "n": 4929,
+    "ok": true
+   },
+   "handovers": 5,
+   "handovers_verified": 5
+  },
+  "e2e_v1_22": {
+   "policy": "v1",
+   "seed": 22,
+   "attacks": 12,
+   "confirmed": 11,
+   "delay_median": 2.966276168823242,
+   "delays": [
+    3.73,
+    4.04,
+    4.47,
+    2.31,
+    2.97,
+    2.63,
+    2.52,
+    2.15,
+    3.92,
+    2.29,
+    3.08
+   ],
+   "served_during": 0.865835000588443,
+   "served_between": 0.9984168268687097,
+   "refused": 84,
+   "writes": 4282,
+   "relocations": 4,
+   "rebuilds": 2,
+   "blocks": 5,
+   "isolations": 2,
+   "nones": 0,
+   "failed": 2,
+   "false_responses": 1,
+   "labels_correct": 10,
+   "per_family": {
+    "A5_miner": {
+     "served": 0.9124543369297426,
+     "actions": [
+      "rebuild",
+      "rebuild"
+     ],
+     "labels": [
+      "A5_miner",
+      "A5_miner"
+     ]
+    },
+    "A2_httpflood": {
+     "served": 0.8617409086867609,
+     "actions": [
+      "block",
+      "block"
+     ],
+     "labels": [
+      "A2_httpflood",
+      "A2_httpflood"
+     ]
+    },
+    "A1_synflood": {
+     "served": 0.985111819469743,
+     "actions": [
+      "relocate",
+      "relocate"
+     ],
+     "labels": [
+      "A1_synflood",
+      "A1_synflood"
+     ]
+    },
+    "A3_slowconn": {
+     "served": 0.4707102051868869,
+     "actions": [
+      "block",
+      null
+     ],
+     "labels": [
+      "unknown",
+      null
+     ]
+    },
+    "A4_portscan": {
+     "served": 1.0,
+     "actions": [
+      "block",
+      "block"
+     ],
+     "labels": [
+      "A4_portscan",
+      "A4_portscan"
+     ]
+    },
+    "A6_syncrowd": {
+     "served": 0.9853572510618351,
+     "actions": [
+      "relocate",
+      "relocate"
+     ],
+     "labels": [
+      "A6_syncrowd",
+      "A6_syncrowd"
+     ]
+    }
+   },
+   "acked": 4542,
+   "lost": 0,
+   "verify": {
+    "n": 4553,
+    "ok": true
+   },
+   "handovers": 7,
+   "handovers_verified": 7
+  },
+  "e2e_v2_21": {
+   "policy": "v2",
+   "seed": 21,
+   "attacks": 12,
+   "confirmed": 9,
+   "delay_median": 1.2812116146087646,
+   "delays": [
+    2.33,
+    1.1,
+    1.01,
+    1.64,
+    0.48,
+    1.28,
+    1.2,
+    3.4,
+    3.03
+   ],
+   "served_during": 0.9857023710234719,
+   "served_between": 0.995304088878708,
+   "refused": 108,
+   "writes": 4356,
+   "relocations": 2,
+   "rebuilds": 4,
+   "blocks": 1,
+   "isolations": 2,
+   "nones": 0,
+   "failed": 0,
+   "false_responses": 7,
+   "labels_correct": 9,
+   "per_family": {
+    "A3_slowconn": {
+     "served": 0.9854124748490946,
+     "actions": [
+      "block",
+      null
+     ],
+     "labels": [
+      "A3_slowconn",
+      null
+     ]
+    },
+    "A1_synflood": {
+     "served": 1.0,
+     "actions": [
+      null,
+      null
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    "A6_syncrowd": {
+     "served": 0.9881552491742065,
+     "actions": [
+      "relocate",
+      "relocate"
+     ],
+     "labels": [
+      "A6_syncrowd",
+      "A6_syncrowd"
+     ]
+    },
+    "A4_portscan": {
+     "served": 0.9802475945333089,
+     "actions": [
+      "rebuild",
+      "rebuild"
+     ],
+     "labels": [
+      "A4_portscan",
+      "A4_portscan"
+     ]
+    },
+    "A2_httpflood": {
+     "served": 1.0,
+     "actions": [
+      "isolate",
+      "isolate"
+     ],
+     "labels": [
+      "A2_httpflood",
+      "A2_httpflood"
+     ]
+    },
+    "A5_miner": {
+     "served": 0.9016572858036273,
+     "actions": [
+      "rebuild",
+      "rebuild"
+     ],
+     "labels": [
+      "A5_miner",
+      "A5_miner"
+     ]
+    }
+   },
+   "acked": 4869,
+   "lost": 0,
+   "verify": {
+    "n": 4869,
+    "ok": true
+   },
+   "handovers": 9,
+   "handovers_verified": 9
+  },
+  "e2e_v2_22": {
+   "policy": "v2",
+   "seed": 22,
+   "attacks": 12,
+   "confirmed": 9,
+   "delay_median": 1.6259393692016602,
+   "delays": [
+    3.4,
+    1.3,
+    2.37,
+    2.14,
+    0.86,
+    1.63,
+    1.58,
+    1.22,
+    1.96
+   ],
+   "served_during": 0.9814614180811364,
+   "served_between": 1.0,
+   "refused": 49,
+   "writes": 4232,
+   "relocations": 2,
+   "rebuilds": 3,
+   "blocks": 2,
+   "isolations": 2,
+   "nones": 0,
+   "failed": 0,
+   "false_responses": 4,
+   "labels_correct": 9,
+   "per_family": {
+    "A5_miner": {
+     "served": 0.8854130459969876,
+     "actions": [
+      "rebuild",
+      "rebuild"
+     ],
+     "labels": [
+      "A5_miner",
+      "A5_miner"
+     ]
+    },
+    "A2_httpflood": {
+     "served": 0.8483320886233507,
+     "actions": [
+      "isolate",
+      "isolate"
+     ],
+     "labels": [
+      "A2_httpflood",
+      "A2_httpflood"
+     ]
+    },
+    "A1_synflood": {
+     "served": 1.0,
+     "actions": [
+      null,
+      null
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    "A3_slowconn": {
+     "served": 0.9661498586548489,
+     "actions": [
+      "block",
+      "block"
+     ],
+     "labels": [
+      "A3_slowconn",
+      "A3_slowconn"
+     ]
+    },
+    "A4_portscan": {
+     "served": 0.9961685823754789,
+     "actions": [
+      "rebuild",
+      null
+     ],
+     "labels": [
+      "A4_portscan",
+      null
+     ]
+    },
+    "A6_syncrowd": {
+     "served": 0.989238634076355,
+     "actions": [
+      "relocate",
+      "relocate"
+     ],
+     "labels": [
+      "A6_syncrowd",
+      "A6_syncrowd"
+     ]
+    }
+   },
+   "acked": 4757,
+   "lost": 0,
+   "verify": {
+    "n": 4757,
+    "ok": true
+   },
+   "handovers": 5,
+   "handovers_verified": 5
   }
  },
  "jenkins": [
@@ -1963,6 +2464,91 @@
     "FAMILIES": null
    },
    "finished": 1798268201.471123
+  },
+  {
+   "stage": "end-to-end",
+   "job": "ebd-end-to-end",
+   "build": "2",
+   "url": null,
+   "commit": "ecb9f27271f67f7e8126a9d1fabd736d71a9c373",
+   "params": {
+    "REPS": null,
+    "BENIGN_MIN": null,
+    "IMPL": null,
+    "POLICY": "relocate",
+    "SEED": "21",
+    "RESPONSES": null,
+    "FAMILIES": null
+   },
+   "finished": 1798269282.7026255
+  },
+  {
+   "stage": "end-to-end",
+   "job": "ebd-end-to-end",
+   "build": "3",
+   "url": null,
+   "commit": "ecb9f27271f67f7e8126a9d1fabd736d71a9c373",
+   "params": {
+    "REPS": null,
+    "BENIGN_MIN": null,
+    "IMPL": null,
+    "POLICY": "v1",
+    "SEED": "21",
+    "RESPONSES": null,
+    "FAMILIES": null
+   },
+   "finished": 1798270304.215709
+  },
+  {
+   "stage": "end-to-end",
+   "job": "ebd-end-to-end",
+   "build": "5",
+   "url": null,
+   "commit": "dcb05c3fb648fbebf9403186d2a9a2b2af29aa00",
+   "params": {
+    "REPS": null,
+    "BENIGN_MIN": null,
+    "IMPL": null,
+    "POLICY": "v1",
+    "SEED": "22",
+    "RESPONSES": null,
+    "FAMILIES": null
+   },
+   "finished": 1798271471.0206008
+  },
+  {
+   "stage": "end-to-end",
+   "job": "ebd-end-to-end",
+   "build": "6",
+   "url": null,
+   "commit": "f78ead3768718d554fab81275ac6c9a1f7a67285",
+   "params": {
+    "REPS": null,
+    "BENIGN_MIN": null,
+    "IMPL": null,
+    "POLICY": "v2",
+    "SEED": "22",
+    "RESPONSES": null,
+    "FAMILIES": null
+   },
+   "finished": 1798272484.6495802
+  },
+  {
+   "stage": "end-to-end",
+   "job": "ebd-end-to-end",
+   "build": "7",
+   "url": null,
+   "commit": "f78ead3768718d554fab81275ac6c9a1f7a67285",
+   "params": {
+    "REPS": null,
+    "BENIGN_MIN": null,
+    "IMPL": null,
+    "POLICY": "v2",
+    "SEED": "21",
+    "RESPONSES": null,
+    "FAMILIES": null
+   },
+   "finished": 1798273503.5522952
   }
  ]
 }
