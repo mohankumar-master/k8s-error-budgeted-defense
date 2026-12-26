@@ -35,7 +35,9 @@ class Online:
             s.log.append((W[-1]['ts'], s.host, p, a, c, conf)); out.append((W[-1]['ts'], conf))
         return out
     def label(s):
-        v = [c for c in s.labels if c]; return collections.Counter(v).most_common(1)[0][0] if v else 'unknown'
+        v = [c for c in s.labels if c]
+        if s.kind == 'v2': v = [c for c in v if c != 'unknown'] or v          # v2: a known family outweighs 'unknown'
+        return collections.Counter(v).most_common(1)[0][0] if v else 'unknown'
 def scenario(seed):
     rnd = random.Random(seed); att = list(S.ATT) * 2; rnd.shuffle(att)
     return list(zip(att, [rnd.choice(['steady', 'flash', 'reports', 'api']) for _ in att]))
@@ -70,11 +72,17 @@ def main(policy, seed=21, att_s=50, gap_s=40):
             time.sleep(5); host = [p['spec']['nodeName'] for p in mtd.pods() if p['status'].get('podIP')][0]
         o.pop('T', None); record.append(dict(t_conf=ts, label=lab, action=act, t_act=t0, t_done=time.time(), out=o)); det.reset(host)
     def watch(until, record):
+        pending = None; extra = 0
         while time.time() < until:
             for ts, conf in det.poll():
-                if conf:
-                    lab = det.label(); act = 'relocate' if policy == 'relocate' else P.get(lab, P.get('unknown', 'block'))
-                    act_on(act, lab, ts, record); return
+                if pending is not None: extra += 1
+                if conf and pending is None: pending = ts; extra = 0
+                if pending is not None:
+                    lab = det.label()
+                    # v2 defers the attribution by at most two windows while the label is still unknown
+                    if policy != 'v2' or lab != 'unknown' or extra >= 2:
+                        act = 'relocate' if policy == 'relocate' else P.get(lab, P.get('unknown', 'block'))
+                        act_on(act, lab, pending, record); return
             time.sleep(0.2)
     time.sleep(20)
     for k, (att, gap) in enumerate(sc):
