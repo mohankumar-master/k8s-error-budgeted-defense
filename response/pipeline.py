@@ -99,7 +99,7 @@ def main(policy, seed=21, att_s=50, gap_s=40):
         json.dump(det.log, open(f'{OUT}/{tag}_detlog.json', 'w')); open(f'{OUT}/{tag}.jsonl', 'a').write(json.dumps(E, default=str) + '\n')
         print(k, att, [(r['label'], r['action'], round(r['t_conf'] - t_a, 1), r['out'].get('ok')) for r in rec], 'gap', gap, len(grec), flush=True)
     th.join(60)                                                  # every acknowledged write must be in the final log
-    podip = S.podip(); body = json.loads(subprocess.run(['curl', '-s', '-m', '20', f'http://{podip}:8080/stats'], capture_output=True, text=True).stdout or '{}')
+    cur = mtd.current(); podip = cur['status']['podIP'] if cur else S.podip(); open(f'{OUT}/{tag}_acked.json', 'w').write(json.dumps(acked)); body = json.loads(subprocess.run(['curl', '-s', '-m', '20', f'http://{podip}:8080/stats'], capture_output=True, text=True).stdout or '{}')
     exp = subprocess.run(['curl', '-s', '-m', '30', f'http://{podip}:9090/export'], capture_output=True, text=True).stdout
     try: hs = {r[5] for r in json.loads(exp)}; lost = sum(1 for h in acked if h not in hs); vr = json.loads(subprocess.run(['curl', '-s', '-m', '20', f'http://{podip}:9090/verify'], capture_output=True, text=True).stdout)
     except Exception as e: hs, lost, vr = set(), None, dict(err=repr(e))

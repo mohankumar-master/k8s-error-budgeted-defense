@@ -1,6 +1,6 @@
 """Assemble the IJIES manuscript from text_a, text_b, results_text and the figures; numbers citations by first use."""
 import re, sys, os, json
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, '/work9/paper')
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); 
 import ijies as I, text_a as A, text_b as B, results_text as RT
 from refs import REF
 ORDER = []
@@ -25,16 +25,16 @@ def main(out):
     body += [I.H1('Related work')]
     for i, (h, t) in enumerate(A.RELATED): body += [I.H2(f'2.{i + 1} {h}'), P(t)]
     body += RT.gap_table(I, cite)
-    body += [I.H1('Proposed design'), P(A.METHOD_INTRO), I.FIG(1, os.path.join(HERE, 'fig', 'fig1_architecture.png'), 'Error-budgeted stages, changes of the proposed design (v2) over the previous study (v1) and the Jenkins jobs that execute the study', 15.8)]
+    body += [I.H1('Proposed design'), P(A.METHOD_INTRO), I.FIG(1, os.path.join(HERE, 'fig', 'fig1_architecture.png'), 'Error-budgeted stages, changes of the proposed design (v2) over the previous study (v1) and the Jenkins jobs that execute the study', 14.0)]
     body += [I.H2('3.1 Admission with a reference digest index'), P(A.ADM[0]),
              I.EQ(r'R(v,c)=\alpha^{U}(v)\,\left(I^{U}(v)+\varphi(c)\right)', 1), I.EQ(r'\max_{v\in F_{fix}(c)} R(v,c)\ge\theta \;\Rightarrow\; \text{refuse}', 2), P(A.ADM2),
              I.EQ(r'\exists\,k,\ f:\ f\in D_{img}(k)\cap D_{ref}(k),\ D_{img}(k)[f]\ne D_{ref}(k)[f]', 3), P(A.ADM3)]
-    body += [I.H2('3.2 Calibrated detection with a tail extension and sequential confirmation'), P(A.DET[0]), P(A.DET[1]),
+    body += [I.H2('3.2 Detection with a tail extension and sequential confirmation'), P(A.DET[0]),
              I.EQ(r'p_d(x)=\frac{1+\left|\{i:\ s_d(x_i)\ge s_d(x)\}\right|}{n+1}', 4), P(A.DET2),
              I.EQ(r'\tilde p_d(x)=\zeta\left(1+\xi\,\frac{s_d(x)-u}{\beta}\right)^{-1/\xi},\quad s_d(x)>\max_i s_d(x_i)', 5), P(A.DET3),
              I.EQ(r'T(x)=\frac{1}{m}\sum_{d=1}^{m}\tan\left(\left(0.5-p_d(x)\right)\pi\right),\qquad p(x)=\frac{1}{2}-\frac{\arctan T(x)}{\pi}', 6), P(A.DET4),
              I.EQ(r'S_t=\max\left(0,\ S_{t-1}-\log_{10}p(x_t)-\kappa\right),\qquad \text{confirm if } S_t\ge h', 7), P(A.DET5)]
-    body += [I.H2('3.3 Attribution and response policy learned from measured outcomes'), P(A.ATTR), P(A.RESP),
+    body += [I.H2('3.3 Attribution and a response policy learned from measured outcomes'), P(A.ATTR), P(A.RESP),
              I.EQ(r'r^{*}(f)=\arg\max_{r\in E_f}\ \bar S(f,r)', 8), P(A.RESP2)]
     body += [I.H1('Testbed and Jenkins automation')]
     for i, (h, t) in enumerate(B.SETUP): body += [I.H2(f'4.{i + 1} {h}'), P(t)]

@@ -69,7 +69,7 @@ def fig_matrix():
         pol = (S.get('policy_v2') or {}).get('policy', {}) if impl == 'v2' else {'A1_synflood': 'relocate', 'A6_syncrowd': 'relocate', 'A2_httpflood': 'block', 'A3_slowconn': 'block', 'A4_portscan': 'block', 'A5_miner': 'rebuild'}
         for a, f in enumerate(FAM):
             if f in pol: ax[j].add_patch(plt.Rectangle((R.index(pol[f]) - 0.5, a - 0.5), 1, 1, fill=False, ec='k', lw=1.4))
-        ax[j].set_xticks(range(len(R))); ax[j].set_xticklabels(RN, fontsize=6.5); ax[j].set_yticks(range(len(FAM))); ax[j].set_yticklabels([FN[f].replace('\n', ' ') for f in FAM], fontsize=6.5); ax[j].set_title(t, fontsize=8)
+        ax[j].set_xticks(range(len(R))); ax[j].set_xticklabels(RN, fontsize=6.5); ax[j].set_yticks(range(len(FAM))); ax[j].set_yticklabels([FN[f].replace('\n', ' ') for f in FAM] if j == 0 else [], fontsize=6.5); ax[j].set_title(t, fontsize=8)
     cb = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02); cb.set_label('Client requests served (%)', fontsize=7)
     fig.savefig(os.path.join(FD, 'fig5_matrix.png'), dpi=300, bbox_inches='tight'); plt.close(fig)
 

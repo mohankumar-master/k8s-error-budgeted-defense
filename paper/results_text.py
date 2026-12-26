@@ -23,7 +23,7 @@ def gap_table(I, cite):
             I.TABLE(1, 'Position of this work relative to representative studies', ['Study', 'Stage', 'Attack families', 'Error budget verified', 'Responses compared'], rows, [1.3, 1.4, 2.2, 1.3, 1.8])]
 
 def results(I, cite, S, HERE):
-    P = lambda t: I.P(cite(t)); F = lambda n, f, c, w=15.5: I.FIG(n, os.path.join(HERE, 'fig', f), c, w); out = []
+    P = lambda t: I.P(cite(t)); F = lambda n, f, c, w=13.6: I.FIG(n, os.path.join(HERE, 'fig', f), c, w); out = []
     A = S['admission']; a1, a2 = A['v1'], A['v2']
     # ---------------- 5.1 admission
     out += [I.H2('5.1 Admission')]
@@ -59,8 +59,46 @@ def results(I, cite, S, HERE):
     return out
 
 def response_results(I, cite, S, HERE):
-    return []          # filled in after the response matrix and the end-to-end runs
-
+    P = lambda t: I.P(cite(t)); F = lambda n, f, c, w=13.6: I.FIG(n, os.path.join(HERE, 'fig', f), c, w); out = []
+    M = S['matrix']; m2 = M.get('v2', {}); m1 = M.get('v1', {}); pol = (S.get('policy_v2') or {}).get('policy', {})
+    g = lambda impl, f, r, k='served': ((M.get(impl, {}).get(f'{f}|{r}') or (m2.get(f'{f}|{r}') if r in ('none', 'block') else None)) or {}).get(k)
+    out += [I.H2('5.3 Response matrix and derived policy')]
+    out += [P(f"Fig. 5 shows the share of client requests served after each response for both implementations (v2 cells are means of two repetitions; block and no response are identical in both). Three cells changed between the implementations. Under the slow-connection attack, relocation and rebuilding failed with the shared handover port (v1: {pc(g('v1', 'A3_slowconn', 'relocate') or 0, 0)}% and {pc(g('v1', 'A3_slowconn', 'rebuild') or 0, 0)}% served) and succeeded with the separate handover server (v2: {pc(g('v2', 'A3_slowconn', 'relocate') or 0, 0)}% and {pc(g('v2', 'A3_slowconn', 'rebuild') or 0, 0)}%). Under the HTTP flood, isolation that also purges established flows served {pc(g('v2', 'A2_httpflood', 'isolate') or 0, 0)}% of the requests against {pc(g('v1', 'A2_httpflood', 'isolate') or 0, 0)}% for the policy-only isolation of v1, whose keep-alive attack connections survived. Without a response, the HTTP flood left {pc(g('v2', 'A2_httpflood', 'none') or 0, 0)}% of the requests served and the slow-connection attack {pc(g('v2', 'A3_slowconn', 'none') or 0, 0)}%, while the SYN floods, absorbed by SYN cookies, the port scan and the cryptominer did not reduce client success but left a residue at the pod (Section 3.3).")]
+    rows = []
+    v1pol = {'A1_synflood': 'relocate', 'A6_syncrowd': 'relocate', 'A2_httpflood': 'block', 'A3_slowconn': 'block', 'A4_portscan': 'block', 'A5_miner': 'rebuild'}
+    for f in FAM:
+        r = pol.get(f, '–'); rows.append([FN[f], v1pol[f], r, f"{pc(g('v2', f, r) or 0, 1)}" if r != '–' else '–', f"{(g('v2', f, r, 'refused') or 0):.1f}" if r != '–' else '–'])
+    rows.append(['Unknown family', 'block', pol.get('unknown', '–'), '–', '–'])
+    out += [I.TABLE(5, 'Response mapping of the previous study and mapping derived from the measured matrix', ['Attack family', 'v1 mapping (fixed)', 'v2 mapping (derived)', 'Served after v2 response (%)', 'Refused writes (v2)'], rows, [2.2, 1.4, 1.4, 1.6, 1.3])]
+    out += [F(5, 'fig5_matrix.png', 'Share of client requests served after each response for (a) the previous and (b) the proposed implementation; framed cells are the mappings of the respective policy')]
+    E = S['e2e']; by = {}
+    for t, r in E.items(): by.setdefault(r['policy'], []).append(r)
+    if not by: return out
+    agg = lambda p, k: np.mean([r[k] for r in by[p]]) if p in by else float('nan')
+    out += [I.H2('5.4 End-to-end operation')]
+    pn = {'relocate': 'Relocate always', 'v1': 'Previous graduated (v1)', 'v2': 'Proposed (v2)'}; ps = [p for p in ('relocate', 'v1', 'v2') if p in by]
+    rows = [['Runs (12 attacks each)'] + [str(len(by[p])) for p in ps],
+            ['Attacks confirmed'] + [f"{agg(p, 'confirmed'):.1f}" for p in ps],
+            ['Median delay to confirmation (s)'] + [f"{np.median([d for r in by[p] for d in r['delays']]):.1f}" for p in ps],
+            ['Correct family at response'] + [f"{agg(p, 'labels_correct'):.1f}" for p in ps],
+            ['Client success during attacks (%)'] + [pc(agg(p, 'served_during')) for p in ps],
+            ['Client success between attacks (%)'] + [pc(agg(p, 'served_between')) for p in ps],
+            ['Writes refused'] + [f"{agg(p, 'refused'):.0f}" for p in ps],
+            ['Pod relocations / rebuilds'] + [f"{agg(p, 'relocations'):.1f} / {agg(p, 'rebuilds'):.1f}" for p in ps],
+            ['Source blocks / isolations'] + [f"{agg(p, 'blocks'):.1f} / {agg(p, 'isolations'):.1f}" for p in ps],
+            ['Failed responses'] + [f"{agg(p, 'failed'):.1f}" for p in ps],
+            ['Responses between attacks'] + [f"{agg(p, 'false_responses'):.1f}" for p in ps],
+            ['Acknowledged writes lost'] + [f"{agg(p, 'lost'):.0f}" if all(r['lost'] is not None for r in by[p]) else '–' for p in ps]]
+    out += [I.TABLE(6, 'End-to-end comparison on the same attack sequence (mean per run of twelve attacks)', ['Measure'] + [pn[p] for p in ps], rows, [2.6] + [1.5] * len(ps))]
+    out += [P(end_to_end_text(S, by))]
+    out += [F(6, 'fig6_end_to_end.png', 'End-to-end comparison: (a) client success during each attack family and (b) operational cost per sequence of twelve attacks')]
+    out += [I.H2('5.5 Comparison with the previous study and discussion'), P(discussion_text(S, by)), P(LIMITS)]
+    return out
+def end_to_end_text(S, by):
+    return ''
+def discussion_text(S, by):
+    return ''
+LIMITS = ''
 def conclusion(S):
     return ['']
 ABSTRACT = ''

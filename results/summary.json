@@ -1312,25 +1312,307 @@
  "matrix": {
   "v2": {
    "A1_synflood|none": {
-    "n": 1,
-    "ok": 1,
+    "n": 2,
+    "ok": 2,
     "served": 1.0,
     "refused": 0.0,
-    "ck": 2933.5981140755566,
+    "ck": 2974.4209334975703,
     "rst": 0.0,
-    "cpu": 0.031270139689240514,
+    "cpu": 0.029822091922422585,
     "served_sd": 0.0
    },
    "A1_synflood|block": {
-    "n": 1,
+    "n": 2,
     "ok": 0,
     "served": 1.0,
     "refused": 0.0,
-    "ck": 3058.5032188530818,
+    "ck": 3059.2709449215504,
     "rst": 0.0,
-    "cpu": 0.03633565891031252,
+    "cpu": 0.032117386053999594,
     "served_sd": 0.0
    },
+   "A1_synflood|isolate": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.030771051429341986,
+    "served_sd": 0.0
+   },
+   "A1_synflood|relocate": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 17.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.03097911124540101,
+    "served_sd": 0.0
+   },
+   "A1_synflood|rebuild": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 15.0,
+    "ck": 2981.7354346316497,
+    "rst": 0.0,
+    "cpu": 0.029869092576398165,
+    "served_sd": 0.0
+   },
+   "A2_httpflood|none": {
+    "n": 2,
+    "ok": 2,
+    "served": 0.5787557519347417,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.4940355268211779,
+    "served_sd": 0.01945853377954404
+   },
+   "A2_httpflood|block": {
+    "n": 2,
+    "ok": 2,
+    "served": 0.9124562767197824,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.01438709355693377,
+    "cpu": 0.024607402674279556,
+    "served_sd": 0.009230470268169477
+   },
+   "A2_httpflood|isolate": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.02945191661947478,
+    "served_sd": 0.0
+   },
+   "A2_httpflood|relocate": {
+    "n": 2,
+    "ok": 2,
+    "served": 0.905524843024843,
+    "refused": 17.5,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.025482315677821075,
+    "served_sd": 0.02376808626808624
+   },
+   "A2_httpflood|rebuild": {
+    "n": 2,
+    "ok": 2,
+    "served": 0.7923625168690958,
+    "refused": 18.5,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.25617589852357886,
+    "served_sd": 0.13691379892037786
+   },
+   "A3_slowconn|none": {
+    "n": 2,
+    "ok": 2,
+    "served": 0.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.0005731482174956322,
+    "served_sd": 0.0
+   },
+   "A3_slowconn|block": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.033399773091569454,
+    "served_sd": 0.0
+   },
+   "A3_slowconn|isolate": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.030617889592404066,
+    "served_sd": 0.0
+   },
+   "A3_slowconn|relocate": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.03177340756762386,
+    "served_sd": 0.0
+   },
+   "A3_slowconn|rebuild": {
+    "n": 2,
+    "ok": 2,
+    "served": 0.03305874083430815,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.0024978839952320615,
+    "served_sd": 0.0029478058105363632
+   },
+   "A4_portscan|none": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 51658.57169541211,
+    "cpu": 0.023581919662402175,
+    "served_sd": 0.0
+   },
+   "A4_portscan|block": {
+    "n": 2,
+    "ok": 0,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 50370.03227279699,
+    "cpu": 0.02369889910997349,
+    "served_sd": 0.0
+   },
+   "A4_portscan|isolate": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 50277.93954951519,
+    "cpu": 0.02382795677623007,
+    "served_sd": 0.0
+   },
+   "A4_portscan|relocate": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 16.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.029581729445172008,
+    "served_sd": 0.0
+   },
+   "A4_portscan|rebuild": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 14.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.02934579612223749,
+    "served_sd": 0.0
+   },
+   "A5_miner|none": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.5017784914541505,
+    "served_sd": 0.0
+   },
+   "A5_miner|block": {
+    "n": 2,
+    "ok": 0,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.49439023172020485,
+    "served_sd": 0.0
+   },
+   "A5_miner|isolate": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.5053822774258825,
+    "served_sd": 0.0
+   },
+   "A5_miner|relocate": {
+    "n": 2,
+    "ok": 2,
+    "served": 0.8943333659473082,
+    "refused": 15.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.026010900227070755,
+    "served_sd": 0.0018775071993145653
+   },
+   "A5_miner|rebuild": {
+    "n": 2,
+    "ok": 2,
+    "served": 0.9149578491683755,
+    "refused": 15.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.024408061999866792,
+    "served_sd": 0.02660059239006607
+   },
+   "A6_syncrowd|none": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 2093.2549251625874,
+    "rst": 0.0,
+    "cpu": 0.5004179269648859,
+    "served_sd": 0.0
+   },
+   "A6_syncrowd|block": {
+    "n": 2,
+    "ok": 0,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 2121.0795578480656,
+    "rst": 0.0,
+    "cpu": 0.5054473074735928,
+    "served_sd": 0.0
+   },
+   "A6_syncrowd|isolate": {
+    "n": 2,
+    "ok": 2,
+    "served": 0.06556082148499211,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.0025586001041652032,
+    "served_sd": 0.06556082148499211
+   },
+   "A6_syncrowd|relocate": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 12.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.02889672016067378,
+    "served_sd": 0.0
+   },
+   "A6_syncrowd|rebuild": {
+    "n": 2,
+    "ok": 2,
+    "served": 1.0,
+    "refused": 15.5,
+    "ck": 1994.1741969409272,
+    "rst": 0.0,
+    "cpu": 0.028736553464571442,
+    "served_sd": 0.0
+   }
+  },
+  "v1": {
    "A1_synflood|isolate": {
     "n": 1,
     "ok": 1,
@@ -1338,33 +1620,230 @@
     "refused": 0.0,
     "ck": 0.0,
     "rst": 0.0,
-    "cpu": 0.032055358810138226,
+    "cpu": 0.02733102409331957,
     "served_sd": 0.0
    },
    "A1_synflood|relocate": {
     "n": 1,
     "ok": 1,
     "served": 1.0,
-    "refused": 0.0,
+    "refused": 16.0,
     "ck": 0.0,
     "rst": 0.0,
-    "cpu": 0.033556702801817835,
+    "cpu": 0.025997991192023992,
     "served_sd": 0.0
    },
    "A1_synflood|rebuild": {
     "n": 1,
     "ok": 1,
     "served": 1.0,
-    "refused": 0.0,
-    "ck": 2954.547808266283,
+    "refused": 17.0,
+    "ck": 3010.5378911277526,
     "rst": 0.0,
-    "cpu": 0.03160075432772527,
+    "cpu": 0.028465929083511757,
+    "served_sd": 0.0
+   },
+   "A2_httpflood|isolate": {
+    "n": 1,
+    "ok": 1,
+    "served": 0.5703812316715543,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.5034995949435963,
+    "served_sd": 0.0
+   },
+   "A2_httpflood|relocate": {
+    "n": 1,
+    "ok": 1,
+    "served": 0.9069020866773676,
+    "refused": 19.0,
+    "ck": 0.0,
+    "rst": 0.12686340371165916,
+    "cpu": 0.024104046705215237,
+    "served_sd": 0.0
+   },
+   "A2_httpflood|rebuild": {
+    "n": 1,
+    "ok": 1,
+    "served": 0.9036918138041734,
+    "refused": 15.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.0261577332497263,
+    "served_sd": 0.0
+   },
+   "A3_slowconn|isolate": {
+    "n": 1,
+    "ok": 1,
+    "served": 0.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.0005750617313639802,
+    "served_sd": 0.0
+   },
+   "A3_slowconn|relocate": {
+    "n": 1,
+    "ok": 0,
+    "served": 0.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.00041452213869579537,
+    "served_sd": 0.0
+   },
+   "A3_slowconn|rebuild": {
+    "n": 1,
+    "ok": 0,
+    "served": 0.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.0008215773592511698,
+    "served_sd": 0.0
+   },
+   "A4_portscan|isolate": {
+    "n": 1,
+    "ok": 1,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 50664.32016559346,
+    "cpu": 0.0245456034398615,
+    "served_sd": 0.0
+   },
+   "A4_portscan|relocate": {
+    "n": 1,
+    "ok": 1,
+    "served": 1.0,
+    "refused": 18.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.02738891073705389,
+    "served_sd": 0.0
+   },
+   "A4_portscan|rebuild": {
+    "n": 1,
+    "ok": 1,
+    "served": 1.0,
+    "refused": 16.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.028107437475499174,
+    "served_sd": 0.0
+   },
+   "A5_miner|isolate": {
+    "n": 1,
+    "ok": 1,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.5033277655927133,
+    "served_sd": 0.0
+   },
+   "A5_miner|relocate": {
+    "n": 1,
+    "ok": 1,
+    "served": 0.9057507987220448,
+    "refused": 17.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.027662360524666293,
+    "served_sd": 0.0
+   },
+   "A5_miner|rebuild": {
+    "n": 1,
+    "ok": 1,
+    "served": 0.8996815286624203,
+    "refused": 17.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.026899235775946925,
+    "served_sd": 0.0
+   },
+   "A6_syncrowd|isolate": {
+    "n": 1,
+    "ok": 1,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.48875857487643887,
+    "served_sd": 0.0
+   },
+   "A6_syncrowd|relocate": {
+    "n": 1,
+    "ok": 1,
+    "served": 1.0,
+    "refused": 16.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.0289279616103188,
+    "served_sd": 0.0
+   },
+   "A6_syncrowd|rebuild": {
+    "n": 1,
+    "ok": 1,
+    "served": 1.0,
+    "refused": 17.0,
+    "ck": 2322.3994103343807,
+    "rst": 0.0,
+    "cpu": 0.5066493610881896,
     "served_sd": 0.0
    }
   }
  },
- "policy_v2": null,
- "e2e": {},
+ "policy_v2": {
+  "policy": {
+   "A1_synflood": "isolate",
+   "A2_httpflood": "isolate",
+   "A3_slowconn": "block",
+   "A4_portscan": "rebuild",
+   "A5_miner": "rebuild",
+   "A6_syncrowd": "relocate",
+   "unknown": "block"
+  }
+ },
+ "e2e": {
+  "e2e_relocate_21": {
+   "policy": "relocate",
+   "seed": 21,
+   "attacks": 1,
+   "confirmed": 1,
+   "delay_median": 3.131774663925171,
+   "delays": [
+    3.13
+   ],
+   "served_during": 0.0,
+   "served_between": 0,
+   "refused": 0,
+   "writes": 263,
+   "relocations": 0,
+   "rebuilds": 0,
+   "blocks": 0,
+   "isolations": 0,
+   "nones": 0,
+   "failed": 1,
+   "false_responses": 0,
+   "labels_correct": 0,
+   "per_family": {
+    "A3_slowconn": {
+     "served": 0.0,
+     "actions": [
+      "relocate"
+     ],
+     "labels": [
+      "unknown"
+     ]
+    }
+   },
+   "acked": null,
+   "lost": null,
+   "verify": null
+  }
+ },
  "jenkins": [
   {
    "stage": "detection",
@@ -1433,6 +1912,57 @@
     "FAMILIES": null
    },
    "finished": 1798260570.3642817
+  },
+  {
+   "stage": "matrix",
+   "job": "ebd-response-matrix",
+   "build": "2",
+   "url": null,
+   "commit": "f3bb09b34d2847d92ed03b796fe845370a14b483",
+   "params": {
+    "REPS": "1,2",
+    "BENIGN_MIN": null,
+    "IMPL": "v2",
+    "POLICY": null,
+    "SEED": null,
+    "RESPONSES": null,
+    "FAMILIES": null
+   },
+   "finished": 1798266423.191396
+  },
+  {
+   "stage": "matrix",
+   "job": "ebd-response-matrix",
+   "build": "3",
+   "url": null,
+   "commit": "ecb9f27271f67f7e8126a9d1fabd736d71a9c373",
+   "params": {
+    "REPS": "1",
+    "BENIGN_MIN": null,
+    "IMPL": "v1",
+    "POLICY": null,
+    "SEED": null,
+    "RESPONSES": "isolate,relocate,rebuild",
+    "FAMILIES": null
+   },
+   "finished": 1798268189.56593
+  },
+  {
+   "stage": "matrix",
+   "job": "ebd-response-matrix",
+   "build": "4",
+   "url": null,
+   "commit": "ecb9f27271f67f7e8126a9d1fabd736d71a9c373",
+   "params": {
+    "REPS": "1,2",
+    "BENIGN_MIN": null,
+    "IMPL": "v2",
+    "POLICY": null,
+    "SEED": null,
+    "RESPONSES": null,
+    "FAMILIES": null
+   },
+   "finished": 1798268201.471123
   }
  ]
 }

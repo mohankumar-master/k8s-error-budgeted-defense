@@ -42,7 +42,7 @@ def matrix():
 def e2e():
     R = {}
     for f in sorted(os.listdir(D)):
-        if not (f.startswith('e2e_') and f.endswith('.jsonl')): continue
+        if not (f.startswith('e2e_') and f.endswith('.jsonl')) or len(f[:-6].split('_')) != 3: continue
         tag = f[:-6]; policy, seed = tag.split('_')[1], tag.split('_')[2]; ev = jl(f'{D}/{f}'); cl = f'{D}/client_{tag}.jsonl'
         fin = json.load(open(f'{D}/{tag}_final.json')) if os.path.exists(f'{D}/{tag}_final.json') else {}
         during = [client(cl, e['t_attack'], e['t_end']) for e in ev]; between = [client(cl, e['t_end'], ev[i + 1]['t_attack']) for i, e in enumerate(ev[:-1])]
@@ -58,7 +58,8 @@ def e2e():
                       blocks=sum(r['action'] == 'block' for r in resp), isolations=sum(r['action'] == 'isolate' or bool(r['out'].get('fallback')) for r in resp), nones=sum(r['action'] == 'none' for r in resp),
                       failed=sum(r['out'].get('ok') is False for r in resp), false_responses=sum(len(e['false_responses']) for e in ev),
                       labels_correct=sum(1 for e in conf if e['responses'][0]['label'] == e['att']), per_family={k: dict(served=float(np.mean([x['served'] for x in v if x['served'] is not None])), actions=[x['action'] for x in v], labels=[x['label'] for x in v]) for k, v in per.items()},
-                      acked=fin.get('acked'), lost=fin.get('lost'), verify=fin.get('verify'))
+                      acked=fin.get('acked'), lost=fin.get('lost'), verify=fin.get('verify'),
+                      handovers=len(jl(f'{D}/{tag}_migrations.jsonl')), handovers_verified=sum(bool(m.get('ok')) for m in jl(f'{D}/{tag}_migrations.jsonl')))
     return R
 def main():
     det = json.load(open(f'{D}/detection_eval.json')) if os.path.exists(f'{D}/detection_eval.json') else None
