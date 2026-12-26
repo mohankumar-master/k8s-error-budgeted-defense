@@ -31,12 +31,12 @@ def fig_calibration():
     D = S['detection']['123']['single']; dets = ['kNN', 'ECOD', 'COPOD', 'HBOS', 'LODA', 'IF', 'GMM']
     fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.2)); x = np.arange(len(dets)); w = 0.38
     for j, (key, t) in enumerate((('fpr_test', '(a) Test repetition'), ('fpr_mar', '(b) Continuous benign run'))):
-        for k, (cn, c, l) in enumerate((('pooled', C1, 'Pooled calibration (v1)'), ('mondrian', C2, 'Mondrian calibration (v2)'))):
+        for k, (cn, c, l) in enumerate((('pooled', C2, 'Pooled calibration (adopted)'), ('mondrian', C1, 'Mondrian calibration (ablation)'))):
             y = [100 * D[f'{d}|{cn}'][key] for d in dets]; lab(ax[j], ax[j].bar(x + (k - 0.5) * w, y, w, color=c, label=l), '{:.1f}', 0.15, 6)
-        ax[j].axhline(1.0, color='k', lw=0.7, ls='--'); ax[j].text(len(dets) - 0.5, 1.08, 'nominal 1%', ha='right', va='bottom', fontsize=6.5)
+        ax[j].axhline(1.0, color='k', lw=0.7, ls='--'); ax[j].text(-0.45, 1.08, 'nominal 1%', ha='left', va='bottom', fontsize=6.5)
         ax[j].set_xticks(x); ax[j].set_xticklabels(dets); ax[j].set_title(t, fontsize=8); ax[j].set_ylabel('False-alarm rate at α = 0.01 (%)')
         ax[j].set_ylim(0, max(3.0, 1.25 * max(100 * D[f'{d}|{cn}'][key] for d in dets for cn in ('pooled', 'mondrian'))))
-    ax[0].legend(loc='upper right', fontsize=6.5); save(fig, 'fig3_calibration.png')
+    ax[0].legend(loc='upper center', fontsize=6.5); save(fig, 'fig4_calibration.png')
 
 def fig_detection():
     D = S['detection']; rots = ['123', '231', '312']
@@ -51,7 +51,7 @@ def fig_detection():
     for k, (m, c) in enumerate((('v1', C1), ('v2', C2))):
         ys = np.array([[100 * D[r][m][q] for q, _ in met] for r in rots]); b = ax[1].bar(x2 + (k - 0.5) * w, ys.mean(0), w, yerr=ys.std(0), color=c, error_kw=dict(lw=0.6, capsize=1.5)); lab(ax[1], b, '{:.0f}', 1.5, 6)
     ax[1].set_xticks(x2); ax[1].set_xticklabels([t for _, t in met], fontsize=6.5); ax[1].set_ylabel('%'); ax[1].set_ylim(0, 119); ax[1].set_title('(b) Detection and attribution', fontsize=8)
-    save(fig, 'fig4_detection.png')
+    save(fig, 'fig3_detection.png')
 
 def fig_matrix():
     M = S['matrix']; R = ['none', 'block', 'isolate', 'relocate', 'rebuild']; RN = ['None', 'Block', 'Isolate', 'Relocate', 'Rebuild']

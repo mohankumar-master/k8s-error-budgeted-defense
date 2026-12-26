@@ -96,4 +96,6 @@ def main(policy, seed=21, att_s=50, gap_s=40):
     try: hs = {r[5] for r in json.loads(exp)}; lost = sum(1 for h in acked if h not in hs); vr = json.loads(subprocess.run(['curl', '-s', '-m', '20', f'http://{podip}:9090/verify'], capture_output=True, text=True).stdout)
     except Exception as e: hs, lost, vr = set(), None, dict(err=repr(e))
     json.dump(dict(policy=policy, seed=seed, acked=len(acked), final_n=len(hs), lost=lost, verify=vr, stats=body), open(f'{OUT}/{tag}_final.json', 'w')); print('final', len(acked), len(hs), lost, vr)
-if __name__ == '__main__': main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 21)
+if __name__ == '__main__':
+    if len(sys.argv) < 2 or sys.argv[1] not in ('relocate', 'v1', 'v2'): sys.exit('POLICY must be relocate, v1 or v2')
+    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2] else 21)

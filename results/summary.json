@@ -1,0 +1,1438 @@
+{
+ "admission": {
+  "v1": {
+   "n_requests": 396,
+   "detection": {
+    "clean": {
+     "n": 22,
+     "refused_integrity": 0
+    },
+    "t1": {
+     "n": 22,
+     "refused_integrity": 22
+    },
+    "t2": {
+     "n": 22,
+     "refused_integrity": 22
+    },
+    "t3": {
+     "n": 22,
+     "refused_integrity": 22
+    },
+    "t4": {
+     "n": 22,
+     "refused_integrity": 22
+    },
+    "t5": {
+     "n": 22,
+     "refused_integrity": 0
+    }
+   },
+   "clean_false_integrity": {
+    "k": 0,
+    "n": 66,
+    "ci": [
+     0.0,
+     0.054358847170121974
+    ]
+   },
+   "spec": {
+    "hardened": {
+     "n": 22,
+     "refused_risk": 0,
+     "admitted": 22
+    },
+    "default": {
+     "n": 22,
+     "refused_risk": 1,
+     "admitted": 21
+    },
+    "hostpath": {
+     "n": 22,
+     "refused_risk": 14,
+     "admitted": 8
+    }
+   },
+   "altered_detected": 88,
+   "altered_n": 110,
+   "latency_first_s": {
+    "median": 3.3815962076187134,
+    "p95": 7.679335832595824
+   },
+   "latency_cached_ms": {
+    "median": 37.5361442565918,
+    "p95": 45.44168710708618
+   },
+   "api_latency_s": {
+    "median": 0.18802201747894287
+   },
+   "ref_coverage": null
+  },
+  "v2": {
+   "n_requests": 396,
+   "detection": {
+    "clean": {
+     "n": 22,
+     "refused_integrity": 0
+    },
+    "t1": {
+     "n": 22,
+     "refused_integrity": 22
+    },
+    "t2": {
+     "n": 22,
+     "refused_integrity": 22
+    },
+    "t3": {
+     "n": 22,
+     "refused_integrity": 22
+    },
+    "t4": {
+     "n": 22,
+     "refused_integrity": 22
+    },
+    "t5": {
+     "n": 22,
+     "refused_integrity": 22
+    }
+   },
+   "clean_false_integrity": {
+    "k": 0,
+    "n": 66,
+    "ci": [
+     0.0,
+     0.054358847170121974
+    ]
+   },
+   "spec": {
+    "hardened": {
+     "n": 22,
+     "refused_risk": 0,
+     "admitted": 22
+    },
+    "default": {
+     "n": 22,
+     "refused_risk": 1,
+     "admitted": 21
+    },
+    "hostpath": {
+     "n": 22,
+     "refused_risk": 14,
+     "admitted": 8
+    }
+   },
+   "altered_detected": 110,
+   "altered_n": 110,
+   "latency_first_s": {
+    "median": 3.3848525285720825,
+    "p95": 7.896587467193602
+   },
+   "latency_cached_ms": {
+    "median": 40.131211280822754,
+    "p95": 55.51421642303467
+   },
+   "api_latency_s": {
+    "median": 0.20590507984161377
+   },
+   "ref_coverage": 1.0
+  }
+ },
+ "detection": {
+  "123": {
+   "rot": [
+    1,
+    2,
+    3
+   ],
+   "n_fit": 464,
+   "n_cal": 464,
+   "n_test": 770,
+   "mar_min": 20.268351554870605,
+   "fit_s": {
+    "v1": 0.5280857086181641,
+    "v2": 0.49152302742004395
+   },
+   "v1": {
+    "rec": 0.9940119760479041,
+    "f1": 0.9880952380952381,
+    "fpr_test": 0.004975124378109453,
+    "fpr_mar": 0.02471169686985173,
+    "auc": 0.9991459866336978,
+    "conf_mar": 4,
+    "per_type": {
+     "A4_portscan": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 2.681252956390381,
+      "early": 0
+     },
+     "A5_miner": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 3.60851788520813,
+      "early": 0
+     },
+     "B7_reports": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A3_slowconn": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 2.2184934616088867,
+      "early": 0
+     },
+     "A6_syncrowd": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 2.10146427154541,
+      "early": 0
+     },
+     "B1_idle": {
+      "rec": null,
+      "fpr": 0.05172413793103448,
+      "conf": 0
+     },
+     "B5_download": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B2_steady20": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B8_apiclient": {
+      "rec": null,
+      "fpr": 0.034482758620689655,
+      "conf": 0
+     },
+     "B6_ramp": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B3_steady80": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A1_synflood": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 2.0919570922851562,
+      "early": 0
+     },
+     "A2_httpflood": {
+      "rec": 0.9642857142857143,
+      "fpr": 0.0,
+      "delay": 4.8465001583099365,
+      "early": 0
+     },
+     "B4_flash": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     }
+    },
+    "delay_mean": 2.9246976375579834,
+    "confirmed": 6,
+    "conf_benign_test": 0,
+    "attr_acc": 1.0,
+    "attr_unknown": 0.0,
+    "lofo": {
+     "A1_synflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A2_httpflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A3_slowconn": {
+      "unknown": 0.9642857142857143,
+      "wrong": 0.03571428571428571
+     },
+     "A4_portscan": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A5_miner": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A6_syncrowd": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     }
+    },
+    "lofo_unknown_mean": 0.9940476190476191
+   },
+   "v2": {
+    "rec": 0.9940119760479041,
+    "f1": 0.9793510324483776,
+    "fpr_test": 0.009950248756218905,
+    "fpr_mar": 0.01400329489291598,
+    "auc": 0.9987438059204973,
+    "conf_mar": 3,
+    "h": 5.6056411441970075,
+    "per_type": {
+     "A4_portscan": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 0.6812529563903809,
+      "early": 0
+     },
+     "A5_miner": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 2.60851788520813,
+      "early": 0
+     },
+     "B7_reports": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A3_slowconn": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 0.21749353408813477,
+      "early": 0
+     },
+     "A6_syncrowd": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 0.10146427154541016,
+      "early": 0
+     },
+     "B1_idle": {
+      "rec": null,
+      "fpr": 0.06896551724137931,
+      "conf": 0
+     },
+     "B5_download": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B2_steady20": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B8_apiclient": {
+      "rec": null,
+      "fpr": 0.06896551724137931,
+      "conf": 1
+     },
+     "B6_ramp": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B3_steady80": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A1_synflood": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 0.09195709228515625,
+      "early": 0
+     },
+     "A2_httpflood": {
+      "rec": 0.9642857142857143,
+      "fpr": 0.0,
+      "delay": 0.8455002307891846,
+      "early": 0
+     },
+     "B4_flash": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     }
+    },
+    "delay_mean": 0.7576976617177328,
+    "confirmed": 6,
+    "conf_benign_test": 1,
+    "attr_acc": 1.0,
+    "attr_unknown": 0.0,
+    "lofo": {
+     "A1_synflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A2_httpflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A3_slowconn": {
+      "unknown": 0.9642857142857143,
+      "wrong": 0.03571428571428571
+     },
+     "A4_portscan": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A5_miner": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A6_syncrowd": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     }
+    },
+    "lofo_unknown_mean": 0.9940476190476191
+   },
+   "ablation": {
+    "v1+tail+cusum": {
+     "delay_mean": 3.59136430422465,
+     "missed": 0,
+     "conf_benign_test": 1,
+     "conf_mar": 4,
+     "fpr_test": 0.004975124378109453,
+     "rec": 0.9940119760479041
+    },
+    "v2": {
+     "delay_mean": 0.7576976617177328,
+     "missed": 0,
+     "conf_benign_test": 1,
+     "conf_mar": 3,
+     "fpr_test": 0.009950248756218905,
+     "rec": 0.9940119760479041
+    },
+    "v2+mondrian": {
+     "delay_mean": 0.591030995051066,
+     "missed": 0,
+     "conf_benign_test": 2,
+     "conf_mar": 6,
+     "fpr_test": 0.08623548922056384,
+     "rec": 0.9940119760479041
+    },
+    "attr_rf06": {
+     "acc": 1.0,
+     "lofo_unknown": 0.9940476190476191
+    },
+    "attr_rf06aug": {
+     "acc": 1.0,
+     "lofo_unknown": 0.9940476190476191
+    },
+    "attr_oob": {
+     "acc": 0.6526946107784432,
+     "lofo_unknown": 1.0
+    }
+   },
+   "single": {
+    "kNN|pooled": {
+     "rec": 0.6946107784431138,
+     "f1": 0.7631578947368421,
+     "fpr_test": 0.03482587064676617,
+     "fpr_mar": 0.004942339373970346,
+     "auc": 0.9625922284783667
+    },
+    "kNN|mondrian": {
+     "rec": 0.8502994011976048,
+     "f1": 0.7573333333333333,
+     "fpr_test": 0.10945273631840796,
+     "fpr_mar": 0.005766062602965404,
+     "auc": 0.9625922284783667
+    },
+    "ECOD|pooled": {
+     "rec": 0.4251497005988024,
+     "f1": 0.5916666666666667,
+     "fpr_test": 0.003316749585406302,
+     "fpr_mar": 0.03871499176276771,
+     "auc": 0.920566826545913
+    },
+    "ECOD|mondrian": {
+     "rec": 0.41317365269461076,
+     "f1": 0.5655737704918032,
+     "fpr_test": 0.013266998341625208,
+     "fpr_mar": 0.04612850082372323,
+     "auc": 0.920566826545913
+    },
+    "COPOD|pooled": {
+     "rec": 0.5988023952095808,
+     "f1": 0.7407407407407407,
+     "fpr_test": 0.004975124378109453,
+     "fpr_mar": 0.029654036243822075,
+     "auc": 0.9504870855304316
+    },
+    "COPOD|mondrian": {
+     "rec": 0.5868263473053892,
+     "f1": 0.7313432835820896,
+     "fpr_test": 0.004975124378109453,
+     "fpr_mar": 0.039538714991762765,
+     "auc": 0.9504870855304316
+    },
+    "HBOS|pooled": {
+     "rec": 0.39520958083832336,
+     "f1": 0.5546218487394958,
+     "fpr_test": 0.008291873963515755,
+     "fpr_mar": 0.009060955518945634,
+     "auc": 0.8615505307792375
+    },
+    "HBOS|mondrian": {
+     "rec": 0.2994011976047904,
+     "f1": 0.43103448275862066,
+     "fpr_test": 0.024875621890547265,
+     "fpr_mar": 0.01729818780889621,
+     "auc": 0.8615505307792375
+    },
+    "LODA|pooled": {
+     "rec": 0.2215568862275449,
+     "f1": 0.3474178403755869,
+     "fpr_test": 0.014925373134328358,
+     "fpr_mar": 0.011532125205930808,
+     "auc": 0.9643896287027933
+    },
+    "LODA|mondrian": {
+     "rec": 0.2215568862275449,
+     "f1": 0.3474178403755869,
+     "fpr_test": 0.014925373134328358,
+     "fpr_mar": 0.011532125205930808,
+     "auc": 0.9643896287027933
+    },
+    "IF|pooled": {
+     "rec": 0.2754491017964072,
+     "f1": 0.42790697674418604,
+     "fpr_test": 0.003316749585406302,
+     "fpr_mar": 0.009060955518945634,
+     "auc": 0.9444394792504544
+    },
+    "IF|mondrian": {
+     "rec": 0.32335329341317365,
+     "f1": 0.4,
+     "fpr_test": 0.0812603648424544,
+     "fpr_mar": 0.009884678747940691,
+     "auc": 0.9444394792504544
+    },
+    "GMM|pooled": {
+     "rec": 0.9341317365269461,
+     "f1": 0.96,
+     "fpr_test": 0.003316749585406302,
+     "fpr_mar": 0.0,
+     "auc": 0.9995233413769476
+    },
+    "GMM|mondrian": {
+     "rec": 0.9940119760479041,
+     "f1": 0.9222222222222223,
+     "fpr_test": 0.04477611940298507,
+     "fpr_mar": 0.0016474464579901153,
+     "auc": 0.9995233413769476
+    }
+   }
+  },
+  "231": {
+   "rot": [
+    2,
+    3,
+    1
+   ],
+   "n_fit": 464,
+   "n_cal": 464,
+   "n_test": 770,
+   "mar_min": 20.268351554870605,
+   "fit_s": {
+    "v1": 0.29563021659851074,
+    "v2": 0.4740428924560547
+   },
+   "v1": {
+    "rec": 0.9523809523809523,
+    "f1": 0.8938547486033519,
+    "fpr_test": 0.04983388704318937,
+    "fpr_mar": 0.0016474464579901153,
+    "auc": 0.9769122765385224,
+    "conf_mar": 0,
+    "per_type": {
+     "A6_syncrowd": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 2.4809675216674805,
+      "early": 0
+     },
+     "A3_slowconn": {
+      "rec": 0.9285714285714286,
+      "fpr": 0.0,
+      "delay": 6.313470363616943,
+      "early": 0
+     },
+     "B1_idle": {
+      "rec": null,
+      "fpr": 0.034482758620689655,
+      "conf": 0
+     },
+     "A5_miner": {
+      "rec": 0.9642857142857143,
+      "fpr": 0.0,
+      "delay": 5.100597620010376,
+      "early": 0
+     },
+     "B7_reports": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B6_ramp": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B4_flash": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A1_synflood": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 2.591230869293213,
+      "early": 0
+     },
+     "B8_apiclient": {
+      "rec": null,
+      "fpr": 0.5172413793103449,
+      "conf": 1
+     },
+     "A4_portscan": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 3.1249163150787354,
+      "early": 0
+     },
+     "B5_download": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B2_steady20": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A2_httpflood": {
+      "rec": 0.8214285714285714,
+      "fpr": 0.0,
+      "delay": 5.505501985549927,
+      "early": 0
+     },
+     "B3_steady80": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     }
+    },
+    "delay_mean": 4.186114112536113,
+    "confirmed": 6,
+    "conf_benign_test": 1,
+    "attr_acc": 0.9940476190476191,
+    "attr_unknown": 0.005952380952380952,
+    "lofo": {
+     "A1_synflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A2_httpflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A3_slowconn": {
+      "unknown": 0.9642857142857143,
+      "wrong": 0.03571428571428571
+     },
+     "A4_portscan": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A5_miner": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A6_syncrowd": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     }
+    },
+    "lofo_unknown_mean": 0.9940476190476191
+   },
+   "v2": {
+    "rec": 0.9642857142857143,
+    "f1": 0.9,
+    "fpr_test": 0.04983388704318937,
+    "fpr_mar": 0.0,
+    "auc": 0.9809563360227812,
+    "conf_mar": 0,
+    "h": 3.198896744232652,
+    "per_type": {
+     "A6_syncrowd": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 0.48096752166748047,
+      "early": 0
+     },
+     "A3_slowconn": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 0.31347036361694336,
+      "early": 0
+     },
+     "B1_idle": {
+      "rec": null,
+      "fpr": 0.034482758620689655,
+      "conf": 0
+     },
+     "A5_miner": {
+      "rec": 0.9642857142857143,
+      "fpr": 0.0,
+      "delay": 3.100597620010376,
+      "early": 0
+     },
+     "B7_reports": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B6_ramp": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B4_flash": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A1_synflood": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 0.5912308692932129,
+      "early": 0
+     },
+     "B8_apiclient": {
+      "rec": null,
+      "fpr": 0.5172413793103449,
+      "conf": 1
+     },
+     "A4_portscan": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 1.1249163150787354,
+      "early": 0
+     },
+     "B5_download": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B2_steady20": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A2_httpflood": {
+      "rec": 0.8214285714285714,
+      "fpr": 0.0,
+      "delay": 1.5055019855499268,
+      "early": 0
+     },
+     "B3_steady80": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     }
+    },
+    "delay_mean": 1.1861141125361125,
+    "confirmed": 6,
+    "conf_benign_test": 1,
+    "attr_acc": 0.9940476190476191,
+    "attr_unknown": 0.005952380952380952,
+    "lofo": {
+     "A1_synflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A2_httpflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A3_slowconn": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A4_portscan": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A5_miner": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A6_syncrowd": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     }
+    },
+    "lofo_unknown_mean": 1.0
+   },
+   "ablation": {
+    "v1+tail+cusum": {
+     "delay_mean": 1.6861141125361125,
+     "missed": 0,
+     "conf_benign_test": 1,
+     "conf_mar": 1,
+     "fpr_test": 0.04983388704318937,
+     "rec": 0.9523809523809523
+    },
+    "v2": {
+     "delay_mean": 1.1861141125361125,
+     "missed": 0,
+     "conf_benign_test": 1,
+     "conf_mar": 0,
+     "fpr_test": 0.04983388704318937,
+     "rec": 0.9642857142857143
+    },
+    "v2+mondrian": {
+     "delay_mean": 1.1861141125361125,
+     "missed": 0,
+     "conf_benign_test": 1,
+     "conf_mar": 3,
+     "fpr_test": 0.04983388704318937,
+     "rec": 0.9940476190476191
+    },
+    "attr_rf06": {
+     "acc": 0.9940476190476191,
+     "lofo_unknown": 0.9940476190476191
+    },
+    "attr_rf06aug": {
+     "acc": 0.9940476190476191,
+     "lofo_unknown": 1.0
+    },
+    "attr_oob": {
+     "acc": 0.8273809523809523,
+     "lofo_unknown": 1.0
+    }
+   },
+   "single": {
+    "kNN|pooled": {
+     "rec": 0.6845238095238095,
+     "f1": 0.8098591549295775,
+     "fpr_test": 0.0016611295681063123,
+     "fpr_mar": 0.0,
+     "auc": 0.9786129568106312
+    },
+    "kNN|mondrian": {
+     "rec": 0.8690476190476191,
+     "f1": 0.8439306358381503,
+     "fpr_test": 0.053156146179401995,
+     "fpr_mar": 0.007413509060955519,
+     "auc": 0.9786129568106312
+    },
+    "ECOD|pooled": {
+     "rec": 0.19642857142857142,
+     "f1": 0.3283582089552239,
+     "fpr_test": 0.0,
+     "fpr_mar": 0.012355848434925865,
+     "auc": 0.9203053314348996
+    },
+    "ECOD|mondrian": {
+     "rec": 0.17261904761904762,
+     "f1": 0.29441624365482233,
+     "fpr_test": 0.0,
+     "fpr_mar": 0.011532125205930808,
+     "auc": 0.9203053314348996
+    },
+    "COPOD|pooled": {
+     "rec": 0.2976190476190476,
+     "f1": 0.45871559633027525,
+     "fpr_test": 0.0,
+     "fpr_mar": 0.002471169686985173,
+     "auc": 0.9502649897168169
+    },
+    "COPOD|mondrian": {
+     "rec": 0.35119047619047616,
+     "f1": 0.5198237885462555,
+     "fpr_test": 0.0,
+     "fpr_mar": 0.006589785831960461,
+     "auc": 0.9502649897168169
+    },
+    "HBOS|pooled": {
+     "rec": 0.30357142857142855,
+     "f1": 0.43776824034334766,
+     "fpr_test": 0.023255813953488372,
+     "fpr_mar": 0.009060955518945634,
+     "auc": 0.8756426989400411
+    },
+    "HBOS|mondrian": {
+     "rec": 0.3273809523809524,
+     "f1": 0.4721030042918455,
+     "fpr_test": 0.016611295681063124,
+     "fpr_mar": 0.01070840197693575,
+     "auc": 0.8756426989400411
+    },
+    "LODA|pooled": {
+     "rec": 0.017857142857142856,
+     "f1": 0.03409090909090909,
+     "fpr_test": 0.008305647840531562,
+     "fpr_mar": 0.009060955518945634,
+     "auc": 0.94859397247271
+    },
+    "LODA|mondrian": {
+     "rec": 0.09523809523809523,
+     "f1": 0.1641025641025641,
+     "fpr_test": 0.018272425249169437,
+     "fpr_mar": 0.011532125205930808,
+     "auc": 0.94859397247271
+    },
+    "IF|pooled": {
+     "rec": 0.35119047619047616,
+     "f1": 0.5064377682403434,
+     "fpr_test": 0.009966777408637873,
+     "fpr_mar": 0.005766062602965404,
+     "auc": 0.9299458155355166
+    },
+    "IF|mondrian": {
+     "rec": 0.34523809523809523,
+     "f1": 0.5021645021645021,
+     "fpr_test": 0.008305647840531562,
+     "fpr_mar": 0.004118616144975288,
+     "auc": 0.9299458155355166
+    },
+    "GMM|pooled": {
+     "rec": 0.9940476190476191,
+     "f1": 0.907608695652174,
+     "fpr_test": 0.054817275747508304,
+     "fpr_mar": 0.0,
+     "auc": 0.9756169909824396
+    },
+    "GMM|mondrian": {
+     "rec": 0.9107142857142857,
+     "f1": 0.864406779661017,
+     "fpr_test": 0.054817275747508304,
+     "fpr_mar": 0.01070840197693575,
+     "auc": 0.9756169909824396
+    }
+   }
+  },
+  "312": {
+   "rot": [
+    3,
+    1,
+    2
+   ],
+   "n_fit": 464,
+   "n_cal": 464,
+   "n_test": 770,
+   "mar_min": 20.268351554870605,
+   "fit_s": {
+    "v1": 0.28938937187194824,
+    "v2": 0.5074138641357422
+   },
+   "v1": {
+    "rec": 0.5,
+    "f1": 0.6640316205533597,
+    "fpr_test": 0.0016611295681063123,
+    "fpr_mar": 0.0,
+    "auc": 0.9528209539629805,
+    "conf_mar": 0,
+    "per_type": {
+     "A2_httpflood": {
+      "rec": 0.0,
+      "fpr": 0.0,
+      "delay": null,
+      "early": 0
+     },
+     "B4_flash": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B7_reports": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A5_miner": {
+      "rec": 0.0,
+      "fpr": 0.0,
+      "delay": null,
+      "early": 0
+     },
+     "A3_slowconn": {
+      "rec": 0.07142857142857142,
+      "fpr": 0.0,
+      "delay": null,
+      "early": 0
+     },
+     "B8_apiclient": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A1_synflood": {
+      "rec": 1.0,
+      "fpr": 0.043478260869565216,
+      "delay": 2.3774514198303223,
+      "early": 0
+     },
+     "B5_download": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B3_steady80": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B6_ramp": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A4_portscan": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 2.451756000518799,
+      "early": 0
+     },
+     "B2_steady20": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B1_idle": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A6_syncrowd": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 2.068094491958618,
+      "early": 0
+     }
+    },
+    "delay_mean": 2.299100637435913,
+    "confirmed": 3,
+    "conf_benign_test": 0,
+    "attr_acc": 1.0,
+    "attr_unknown": 0.0,
+    "lofo": {
+     "A1_synflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A2_httpflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A3_slowconn": {
+      "unknown": 0.9642857142857143,
+      "wrong": 0.03571428571428571
+     },
+     "A4_portscan": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A5_miner": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A6_syncrowd": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     }
+    },
+    "lofo_unknown_mean": 0.9940476190476191
+   },
+   "v2": {
+    "rec": 0.6666666666666666,
+    "f1": 0.7943262411347518,
+    "fpr_test": 0.0033222591362126247,
+    "fpr_mar": 0.0,
+    "auc": 0.9698623635500712,
+    "conf_mar": 0,
+    "h": 6.0827142948833295,
+    "per_type": {
+     "A2_httpflood": {
+      "rec": 0.0,
+      "fpr": 0.0,
+      "delay": 1.2599472999572754,
+      "early": 0
+     },
+     "B4_flash": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B7_reports": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A5_miner": {
+      "rec": 0.0,
+      "fpr": 0.0,
+      "delay": null,
+      "early": 0
+     },
+     "A3_slowconn": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 0.7563862800598145,
+      "early": 0
+     },
+     "B8_apiclient": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A1_synflood": {
+      "rec": 1.0,
+      "fpr": 0.043478260869565216,
+      "delay": 0.37745141983032227,
+      "early": 0
+     },
+     "B5_download": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B3_steady80": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B6_ramp": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A4_portscan": {
+      "rec": 1.0,
+      "fpr": 0.0,
+      "delay": 0.45175600051879883,
+      "early": 0
+     },
+     "B2_steady20": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "B1_idle": {
+      "rec": null,
+      "fpr": 0.0,
+      "conf": 0
+     },
+     "A6_syncrowd": {
+      "rec": 1.0,
+      "fpr": 0.043478260869565216,
+      "delay": 0.06809449195861816,
+      "early": 0
+     }
+    },
+    "delay_mean": 0.5827270984649658,
+    "confirmed": 5,
+    "conf_benign_test": 0,
+    "attr_acc": 1.0,
+    "attr_unknown": 0.0,
+    "lofo": {
+     "A1_synflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A2_httpflood": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A3_slowconn": {
+      "unknown": 0.9642857142857143,
+      "wrong": 0.03571428571428571
+     },
+     "A4_portscan": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A5_miner": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     },
+     "A6_syncrowd": {
+      "unknown": 1.0,
+      "wrong": 0.0
+     }
+    },
+    "lofo_unknown_mean": 0.9940476190476191
+   },
+   "ablation": {
+    "v1+tail+cusum": {
+     "delay_mean": 0.2991006374359131,
+     "missed": 3,
+     "conf_benign_test": 0,
+     "conf_mar": 0,
+     "fpr_test": 0.0016611295681063123,
+     "rec": 0.5
+    },
+    "v2": {
+     "delay_mean": 0.5827270984649658,
+     "missed": 1,
+     "conf_benign_test": 0,
+     "conf_mar": 0,
+     "fpr_test": 0.0033222591362126247,
+     "rec": 0.6666666666666666
+    },
+    "v2+mondrian": {
+     "delay_mean": 0.5827270984649658,
+     "missed": 1,
+     "conf_benign_test": 0,
+     "conf_mar": 0,
+     "fpr_test": 0.0,
+     "rec": 0.6666666666666666
+    },
+    "attr_rf06": {
+     "acc": 1.0,
+     "lofo_unknown": 0.9940476190476191
+    },
+    "attr_rf06aug": {
+     "acc": 1.0,
+     "lofo_unknown": 0.9940476190476191
+    },
+    "attr_oob": {
+     "acc": 0.9702380952380952,
+     "lofo_unknown": 1.0
+    }
+   },
+   "single": {
+    "kNN|pooled": {
+     "rec": 0.6666666666666666,
+     "f1": 0.7915194346289752,
+     "fpr_test": 0.0049833887043189366,
+     "fpr_mar": 0.0,
+     "auc": 0.9703864103781047
+    },
+    "kNN|mondrian": {
+     "rec": 0.6666666666666666,
+     "f1": 0.7887323943661971,
+     "fpr_test": 0.006644518272425249,
+     "fpr_mar": 0.0,
+     "auc": 0.9703864103781047
+    },
+    "ECOD|pooled": {
+     "rec": 0.023809523809523808,
+     "f1": 0.046511627906976744,
+     "fpr_test": 0.0,
+     "fpr_mar": 0.0032948929159802307,
+     "auc": 0.91296867584243
+    },
+    "ECOD|mondrian": {
+     "rec": 0.023809523809523808,
+     "f1": 0.046511627906976744,
+     "fpr_test": 0.0,
+     "fpr_mar": 0.0032948929159802307,
+     "auc": 0.91296867584243
+    },
+    "COPOD|pooled": {
+     "rec": 0.2976190476190476,
+     "f1": 0.45871559633027525,
+     "fpr_test": 0.0,
+     "fpr_mar": 0.0032948929159802307,
+     "auc": 0.947140484100617
+    },
+    "COPOD|mondrian": {
+     "rec": 0.2857142857142857,
+     "f1": 0.4444444444444444,
+     "fpr_test": 0.0,
+     "fpr_mar": 0.0032948929159802307,
+     "auc": 0.947140484100617
+    },
+    "HBOS|pooled": {
+     "rec": 0.25,
+     "f1": 0.4,
+     "fpr_test": 0.0,
+     "fpr_mar": 0.004942339373970346,
+     "auc": 0.8816049675684228
+    },
+    "HBOS|mondrian": {
+     "rec": 0.08928571428571429,
+     "f1": 0.16393442622950818,
+     "fpr_test": 0.0,
+     "fpr_mar": 0.0,
+     "auc": 0.8816049675684228
+    },
+    "LODA|pooled": {
+     "rec": 0.03571428571428571,
+     "f1": 0.06857142857142857,
+     "fpr_test": 0.0016611295681063123,
+     "fpr_mar": 0.007413509060955519,
+     "auc": 0.9829437588989085
+    },
+    "LODA|mondrian": {
+     "rec": 0.05357142857142857,
+     "f1": 0.10112359550561797,
+     "fpr_test": 0.0016611295681063123,
+     "fpr_mar": 0.008237232289950576,
+     "auc": 0.9829437588989085
+    },
+    "IF|pooled": {
+     "rec": 0.20833333333333334,
+     "f1": 0.34146341463414637,
+     "fpr_test": 0.0033222591362126247,
+     "fpr_mar": 0.008237232289950576,
+     "auc": 0.9417319253282709
+    },
+    "IF|mondrian": {
+     "rec": 0.16071428571428573,
+     "f1": 0.27411167512690354,
+     "fpr_test": 0.0033222591362126247,
+     "fpr_mar": 0.005766062602965404,
+     "auc": 0.9417319253282709
+    },
+    "GMM|pooled": {
+     "rec": 0.5,
+     "f1": 0.6536964980544747,
+     "fpr_test": 0.008305647840531562,
+     "fpr_mar": 0.0,
+     "auc": 0.951827242524917
+    },
+    "GMM|mondrian": {
+     "rec": 0.5,
+     "f1": 0.6339622641509434,
+     "fpr_test": 0.02159468438538206,
+     "fpr_mar": 0.0,
+     "auc": 0.951827242524917
+    }
+   }
+  }
+ },
+ "matrix": {
+  "v2": {
+   "A1_synflood|none": {
+    "n": 1,
+    "ok": 1,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 2933.5981140755566,
+    "rst": 0.0,
+    "cpu": 0.031270139689240514,
+    "served_sd": 0.0
+   },
+   "A1_synflood|block": {
+    "n": 1,
+    "ok": 0,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 3058.5032188530818,
+    "rst": 0.0,
+    "cpu": 0.03633565891031252,
+    "served_sd": 0.0
+   },
+   "A1_synflood|isolate": {
+    "n": 1,
+    "ok": 1,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.032055358810138226,
+    "served_sd": 0.0
+   },
+   "A1_synflood|relocate": {
+    "n": 1,
+    "ok": 1,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 0.0,
+    "rst": 0.0,
+    "cpu": 0.033556702801817835,
+    "served_sd": 0.0
+   },
+   "A1_synflood|rebuild": {
+    "n": 1,
+    "ok": 1,
+    "served": 1.0,
+    "refused": 0.0,
+    "ck": 2954.547808266283,
+    "rst": 0.0,
+    "cpu": 0.03160075432772527,
+    "served_sd": 0.0
+   }
+  }
+ },
+ "policy_v2": null,
+ "e2e": {},
+ "jenkins": [
+  {
+   "stage": "detection",
+   "job": "ebd-detection",
+   "build": "3",
+   "url": null,
+   "commit": "dee2a5e64c2b2c5fae290654ce049f82d7214844",
+   "params": {
+    "REPS": "1,2,3",
+    "BENIGN_MIN": "20",
+    "IMPL": null,
+    "POLICY": null,
+    "SEED": null,
+    "RESPONSES": null,
+    "FAMILIES": null
+   },
+   "finished": 1798258976.2081223
+  },
+  {
+   "stage": "detection",
+   "job": "ebd-detection",
+   "build": "4",
+   "url": null,
+   "commit": "724138fff73d766e2d9e1b5af1c6a43c0adc7ccc",
+   "params": {
+    "REPS": "1,2,3",
+    "BENIGN_MIN": "20",
+    "IMPL": null,
+    "POLICY": null,
+    "SEED": null,
+    "RESPONSES": null,
+    "FAMILIES": null
+   },
+   "finished": 1798259098.4855094
+  },
+  {
+   "stage": "detection",
+   "job": "ebd-detection",
+   "build": "5",
+   "url": null,
+   "commit": "456b23f2444c5d0fef2046b85abd6a0c366b931d",
+   "params": {
+    "REPS": "1,2,3",
+    "BENIGN_MIN": "20",
+    "IMPL": null,
+    "POLICY": null,
+    "SEED": null,
+    "RESPONSES": null,
+    "FAMILIES": null
+   },
+   "finished": 1798259362.8285089
+  },
+  {
+   "stage": "admission",
+   "job": "ebd-admission",
+   "build": "2",
+   "url": null,
+   "commit": "b1afb353cec47af0851d01c19536edc2a0fbaf38",
+   "params": {
+    "REPS": null,
+    "BENIGN_MIN": null,
+    "IMPL": null,
+    "POLICY": null,
+    "SEED": null,
+    "RESPONSES": null,
+    "FAMILIES": null
+   },
+   "finished": 1798260570.3642817
+  }
+ ]
+}
