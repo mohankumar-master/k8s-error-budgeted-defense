@@ -31,7 +31,7 @@ class Online:
             if s.kind == 'v2': s.S = max(0.0, s.S + (-np.log10(max(p, 1e-12))) - KAPPA)
             s.clean = 0 if a else s.clean + 1
             if not s.armed and s.clean >= 10: s.armed = True; s.S = 0.0
-            conf = s.armed and ((sum(s.flags) >= 3) if s.kind == 'v1' else (s.S >= s.m.h))
+            conf = bool(s.armed and ((sum(s.flags) >= 3) if s.kind == 'v1' else (s.S >= s.m.h)))
             s.log.append((W[-1]['ts'], s.host, p, a, c, conf)); out.append((W[-1]['ts'], conf))
         return out
     def label(s):

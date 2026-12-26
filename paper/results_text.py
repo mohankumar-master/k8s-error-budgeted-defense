@@ -88,7 +88,7 @@ def response_results(I, cite, S, HERE):
             ['Source blocks / isolations'] + [f"{agg(p, 'blocks'):.1f} / {agg(p, 'isolations'):.1f}" for p in ps],
             ['Failed responses'] + [f"{agg(p, 'failed'):.1f}" for p in ps],
             ['Responses between attacks'] + [f"{agg(p, 'false_responses'):.1f}" for p in ps],
-            ['Acknowledged writes lost'] + [f"{agg(p, 'lost'):.0f}" if all(r['lost'] is not None for r in by[p]) else '–' for p in ps]]
+            ['Handovers verified / performed'] + [f"{agg(p, 'handovers_verified'):.1f} / {agg(p, 'handovers'):.1f}" for p in ps]]
     out += [I.TABLE(6, 'End-to-end comparison on the same attack sequence (mean per run of twelve attacks)', ['Measure'] + [pn[p] for p in ps], rows, [2.6] + [1.5] * len(ps))]
     out += [P(end_to_end_text(S, by))]
     out += [F(6, 'fig6_end_to_end.png', 'End-to-end comparison: (a) client success during each attack family and (b) operational cost per sequence of twelve attacks')]
