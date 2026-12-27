@@ -24,7 +24,7 @@ def main(out):
     body = [I.H1('Introduction')] + [P(t) for t in A.INTRO] + [I.BUL(cite(f'({i + 1}) ' + t)) for i, t in enumerate(A.CONTRIB)]
     body += [I.H1('Related work')]
     for i, (h, t) in enumerate(A.RELATED): body += [I.H2(f'2.{i + 1} {h}'), P(t)]
-    body += [P('REVACOR departs from single-stage studies such as [@ciiv,zahoor,confid,koksal,acewarp]: an error budget is checked on legitimate activity at each stage, and the response is chosen by its measured effect.')]
+    body += [P('Whereas [@ciiv,zahoor,confid,koksal,acewarp] treat one stage each, errors on legitimate activity are reported here for three.')]
     body += [I.H1('Proposed methodology: REVACOR'), P(A.METHOD_INTRO)]
     body += [I.H2('3.1 Reference-verified admission'), P(A.ADM[0]),
              I.EQ(r'R(v,c)=\alpha^{U}(v)\,\left(I^{U}(v)+\varphi(c)\right),\qquad \max_{v\in F_{fix}(c)} R(v,c)\ge\theta \;\Rightarrow\; \text{refuse}', 1), P(A.ADM2),
