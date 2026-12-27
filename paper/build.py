@@ -47,11 +47,11 @@ def main(out):
     body_xml = ''.join(body)
     for k in ORDER: body_xml += I.REFP(REF[k])
     unused = [k for k in REF if k not in ORDER]; print('cited', len(ORDER), 'unused', unused)
-    au = (I.runs('Mohan Kumar T G', sz=22, b=True) + I.runs('1,2*', sz=22, b=True).replace('<w:b/>', '<w:b/><w:vertAlign w:val="superscript"/>') + I.runs('          ', sz=22)
-          + I.runs('Sanjay H A', sz=22, b=True) + I.runs('2', sz=22, b=True).replace('<w:b/>', '<w:b/><w:vertAlign w:val="superscript"/>'))
+    au = (I.runs('Mohan Kumar T G', sz=22, b=True) + I.runs('1*', sz=22, b=True).replace('<w:b/>', '<w:b/><w:vertAlign w:val="superscript"/>') + I.runs('          ', sz=22)
+          + I.runs('Sanjay H A', sz=22, b=True) + I.runs('2', sz=22, b=True).replace('<w:b/>', '<w:b/><w:vertAlign w:val="superscript"/>') + I.runs(', Senior Member, IEEE', sz=22, b=True))
     sup = lambda n: f'<w:r><w:rPr>{I.F}<w:i/><w:sz w:val="21"/><w:vertAlign w:val="superscript"/></w:rPr><w:t>{n}</w:t></w:r>'
-    affs = [sup('1') + I.runs('Department of Information Science and Engineering, Nitte Meenakshi Institute of Technology, Nitte (Deemed to be University), Bengaluru 560064, India', sz=21, i=True),
-            sup('2') + I.runs('BMS Institute of Technology and Management, Bengaluru, Visvesvaraya Technological University, Belagavi 590018, India', sz=21, i=True)]
+    affs = [sup('1') + I.runs('Department of Information Science and Engineering, Nitte Meenakshi Institute of Technology, Nitte (Deemed to be University), Bengaluru, India; and BMS Institute of Technology and Management, Bengaluru, Visvesvaraya Technological University, Belagavi 590018, India', sz=21, i=True),
+            sup('2') + I.runs('Department of Artificial Intelligence and Machine Learning, BMS Institute of Technology and Management, Bengaluru, India', sz=21, i=True)]
     I.build(out, A.TITLE, au, affs, 'mohankumar.tg@nmit.ac.in', RT.abstract(S), A.KEYWORDS, [body_xml])
     return ORDER
 if __name__ == '__main__': main(sys.argv[1])
