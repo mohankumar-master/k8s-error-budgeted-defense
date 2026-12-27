@@ -41,8 +41,8 @@ def main(out):
     body += [I.H1('Results and discussion')] + RT.results(I, cite, S, HERE)
     body += [I.H1('Conclusion')] + [P(t) for t in RT.conclusion(S)]
     body += [I.HX('Conflicts of Interest'), I.TB('The authors declare no conflict of interest.'),
-             I.HX('Author Contributions'), I.TB('Conceptualization, Mohan Kumar T G and Sanjay H A; methodology, Mohan Kumar T G; software, Mohan Kumar T G; validation, Mohan Kumar T G and Sanjay H A; formal analysis, Mohan Kumar T G; investigation, Mohan Kumar T G; resources, Sanjay H A; data curation, Mohan Kumar T G; writing—original draft preparation, Mohan Kumar T G; writing—review and editing, Sanjay H A; visualization, Mohan Kumar T G; supervision, Sanjay H A; project administration, Sanjay H A.'),
-             I.HX('Data Availability'), I.TB('The code of every experiment, the Jenkinsfiles, the raw measurements (telemetry, client logs, admission decisions, response records) and the analysis scripts are available in the public GitHub repository https://github.com/mohankumar-master/k8s-error-budgeted-defense.'),
+             I.HX('Author Contributions'), I.TB('Conceptualization, Mohan Kumar T G and Sanjay H A; validation, Mohan Kumar T G and Sanjay H A; methodology, software, formal analysis, investigation, data curation, writing—original draft preparation, and visualization, Mohan Kumar T G; resources, writing—review and editing, supervision, and project administration, Sanjay H A.'),
+             I.HX('Data Availability'), I.TB('The code of every experiment, the Jenkinsfiles, the raw measurements and the analysis scripts are publicly available at https://github.com/mohankumar-master/k8s-error-budgeted-defense.'),
              I.HX('References', 'ReferenceHeading')]
     body_xml = ''.join(body)
     for k in ORDER: body_xml += I.REFP(REF[k])
