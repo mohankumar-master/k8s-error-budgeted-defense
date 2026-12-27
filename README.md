@@ -1,14 +1,16 @@
-# Error-budgeted defense for Kubernetes services: re-run and proposed design (v2)
+# REVACOR: error-budgeted defense methodology for Kubernetes services
+
+REVACOR = REference-Verified Admission, COnformal detection and Outcome-derived Response.
 
 Code, Jenkins pipelines, raw measurements and analysis for the manuscript
-*Error-Budgeted Intelligent Defense for Kubernetes Services Using Tail-Extended Conformal Detection,
-Sequential Confirmation and a Response Policy Learned from Measured Outcomes*
+*REVACOR: An Error-Budgeted Defense Methodology for Kubernetes Based on Reference-Verified Admission, Conformal Detection and Outcome-Derived Response*
 (Mohan Kumar T G and Sanjay H A).
 
 The study protects a stateful order service on a four-node k3s cluster (v1.31.4) at three stages and compares
-the previous configuration (**v1**) with the proposed one (**v2**) on identical traffic, attacks and hardware.
+REVACOR with a baseline, an earlier unpublished three-stage pipeline of the authors, on identical traffic, attacks and hardware.
+In the code and data files the baseline carries the tag `v1` and REVACOR the tag `v2`.
 
-| Stage | v1 (previous study) | v2 (this study) |
+| Stage | Baseline (`v1`) | REVACOR (`v2`) |
 |---|---|---|
 | Admission | Integrity key (layer replay against the image's own package records) + pod-spec risk key | + reference digest index of golden images (`admission/refindex.py`), which exposes rewritten package records |
 | Detection | Conformal GMM + COPOD, Cauchy combination, 3 of 4 flagged windows | Conformal GMM + COPOD + kNN, generalized-Pareto tail below the calibration floor, CUSUM confirmation (`detection/models.py`) |
@@ -30,10 +32,10 @@ The builds that produced the published data are listed in `results/raw/jenkins_b
 
 ## Results (from `results/summary.json`)
 
-* Admission: altered images refused 88/110 (v1) -> 110/110 (v2); alteration t5 (binary + rewritten record) 0/22 -> 22/22; clean images refused on integrity grounds 0/66 in both.
+* Admission: altered images refused 88/110 (baseline) -> 110/110 (REVACOR); alteration t5 (binary + rewritten record) 0/22 -> 22/22; clean images refused on integrity grounds 0/66 in both.
 * Detection (3 rotations): mean confirmation delay 3.14 s -> 0.84 s; test attacks confirmed 15/18 -> 17/18; benign-run false alarms 0.88% -> 0.47%. Mondrian calibration and out-of-bag conformal attribution were evaluated and rejected (ablation).
 * Response matrix: relocation under slow connections 0% -> 100% served; isolation under HTTP flood 57% -> 100%; port-wide purging hurt the flash crowd of the spoofed flood (7%), which the derived policy avoids.
-* End-to-end (12 attacks): client success during attacks 74.5% (relocate always), 91.8% (v1), 98.4% (v2); failed responses 2 / 2 / 0; median delay 3.1 / 3.0 / 1.6 s. v2 confirmed fewer attacks (9 vs 11) and issued more responses between attacks (5.5 vs 1.0) because of the re-arming rule; see the article.
+* End-to-end (12 attacks): client success during attacks 74.5% (relocate always), 91.8% (baseline), 98.4% (REVACOR); failed responses 2 / 2 / 0; median delay 3.1 / 3.0 / 1.6 s. REVACOR confirmed fewer attacks (9 vs 11) and issued more responses between attacks (5.5 vs 1.0) because of the re-arming rule; see the article.
 
 ## Layout
 

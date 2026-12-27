@@ -9,7 +9,7 @@ def box(x, y, w, h, t, fc='#ffffff', fs=8, bold=False):
 def arr(x1, y1, x2, y2, dash=False):
     ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle='-|>', mutation_scale=7, lw=0.6, color='#222222', linestyle='--' if dash else '-'))
 C1, C2, C3, C4, CN = '#dbe8f5', '#fbe5d6', '#e2f0d9', '#eeeeee', '#fff2cc'
-box(0.1, 8.6, 19.8, 1.1, 'Jenkins:  ebd-admission  |  ebd-detection  |  ebd-response-matrix  ->  policy derivation  |  ebd-end-to-end   (orchestrated by ebd-full, code from Git)', C4, 7.4)
+box(0.1, 8.6, 19.8, 1.1, 'Jenkins:  ebd-admission  |  ebd-detection  |  ebd-response-matrix  ->  policy derivation  |  ebd-end-to-end   (chained by ebd-full)', C4, 7.0)
 # stage 1
 box(0.1, 4.3, 6.2, 3.8, '', C1); ax.text(3.2, 7.75, 'Stage 1: admission', ha='center', fontsize=8.5, fontweight='bold')
 box(0.4, 6.1, 5.6, 1.2, 'Integrity key: layer replay against\npackage and wheel records', '#ffffff', 7.4)
@@ -25,7 +25,7 @@ box(14.0, 4.6, 5.6, 1.2, 'hash-chained state log handed\nover and verified on ev
 arr(6.3, 6.2, 6.9, 6.2); arr(13.1, 6.2, 13.7, 6.2)
 for x in (3.2, 10.0, 16.8): arr(x, 8.6, x, 8.1, dash=True)
 # proposed changes
-ax.text(0.1, 3.55, 'Changes of the proposed design (v2) over the previous study (v1)', fontsize=8.5, fontweight='bold')
+ax.text(0.1, 3.55, 'Preparation phase and REVACOR mechanism of each stage', fontsize=8.5, fontweight='bold')
 box(0.1, 0.2, 6.2, 2.9, 'Reference digest index of golden\nimages: rewritten package records\n(alteration t5) are refused', CN, 7.4)
 box(6.9, 0.2, 6.2, 2.9, 'Generalized Pareto tail on conformal\np-values, three-detector Cauchy\nensemble, CUSUM confirmation,\nattribution on augmented windows', CN, 7.4)
 box(13.7, 0.2, 6.2, 2.9, 'Policy derived from the measured\nresponse matrix; handover on a separate\nserver; isolation that also purges\nestablished flows', CN, 7.4)

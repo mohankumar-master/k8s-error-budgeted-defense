@@ -3,7 +3,7 @@ import json, os, numpy as np, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); S = json.load(open(os.path.join(HERE, '..', 'results', 'summary.json'))); FD = os.path.join(HERE, '..', 'paper', 'fig'); os.makedirs(FD, exist_ok=True)
 plt.rcParams.update({'font.family': 'Liberation Serif', 'font.size': 8, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6, 'legend.frameon': False})
-C1, C2, C3 = '#9aa5b1', '#2f6f9f', '#d9822b'          # previous (v1), proposed (v2), relocate-always
+C1, C2, C3 = '#9aa5b1', '#2f6f9f', '#d9822b'          # baseline, REVACOR, relocate-always
 FAM = ['A1_synflood', 'A2_httpflood', 'A3_slowconn', 'A4_portscan', 'A5_miner', 'A6_syncrowd']
 FN = {'A1_synflood': 'SYN flood', 'A2_httpflood': 'HTTP flood', 'A3_slowconn': 'Slow conn.', 'A4_portscan': 'Port scan', 'A5_miner': 'Cryptominer', 'A6_syncrowd': 'SYN flood\n+ crowd'}
 def save(fig, name): fig.tight_layout(pad=0.3); fig.savefig(os.path.join(FD, name), dpi=300); plt.close(fig)
@@ -15,7 +15,7 @@ def fig_admission():
     A = S['admission']; cls = ['clean', 't1', 't2', 't3', 't4', 't5']; nm = ['Clean\n(false refusal)', 't1 packaged\nbinary', 't2 packaged\nmodule', 't3 unpackaged\nscript', 't4 library\npreload', 't5 binary +\nrewritten record']
     fig, ax = plt.subplots(1, 2, figsize=(6.6, 1.8), gridspec_kw=dict(width_ratios=[2.3, 1]))
     x = np.arange(len(cls)); w = 0.38
-    for k, (m, c, l) in enumerate((('v1', C1, 'Previous (v1)'), ('v2', C2, 'Proposed (v2)'))):
+    for k, (m, c, l) in enumerate((('v1', C1, 'Baseline'), ('v2', C2, 'REVACOR'))):
         d = A[m]['detection']; y = [100 * d[a]['refused_integrity'] / d[a]['n'] for a in cls]
         lab(ax[0], ax[0].bar(x + (k - 0.5) * w, y, w, color=c, label=l))
     ax[0].set_xticks(x); ax[0].set_xticklabels(nm, fontsize=6.5); ax[0].set_ylabel('Images refused by the integrity key (%)'); ax[0].set_ylim(0, 132); ax[0].legend(loc='upper left', ncol=2, fontsize=7)
@@ -41,7 +41,7 @@ def fig_calibration():
 def fig_detection():
     D = S['detection']; rots = ['123', '231', '312']
     fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.05), gridspec_kw=dict(width_ratios=[1.6, 1])); x = np.arange(len(FAM)); w = 0.38
-    for k, (m, c, l) in enumerate((('v1', C1, 'Previous (v1): 3 of 4 windows'), ('v2', C2, 'Proposed (v2): CUSUM'))):
+    for k, (m, c, l) in enumerate((('v1', C1, 'Baseline: 3 of 4 windows'), ('v2', C2, 'REVACOR: CUSUM'))):
         ys = np.array([[D[r][m]['per_type'][f]['delay'] if D[r][m]['per_type'][f]['delay'] is not None else np.nan for f in FAM] for r in rots])
         mu, sd = np.nanmean(ys, 0), np.nanstd(ys, 0)
         b = ax[0].bar(x + (k - 0.5) * w, mu, w, yerr=sd, color=c, label=l, error_kw=dict(lw=0.6, capsize=1.5)); lab(ax[0], b, '{:.1f}', 0.25, 6)
@@ -56,7 +56,7 @@ def fig_detection():
 def fig_matrix():
     M = S['matrix']; R = ['none', 'block', 'isolate', 'relocate', 'rebuild']; RN = ['None', 'Block', 'Isolate', 'Relocate', 'Rebuild']
     fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.3))
-    for j, (impl, t) in enumerate((('v1', '(a) Previous implementation (v1)'), ('v2', '(b) Proposed implementation (v2)'))):
+    for j, (impl, t) in enumerate((('v1', '(a) Baseline'), ('v2', '(b) REVACOR'))):
         Z = np.full((len(FAM), len(R)), np.nan)
         for a, f in enumerate(FAM):
             for b, r in enumerate(R):
@@ -78,7 +78,7 @@ def e2e_by_policy():
     for tag, r in S['e2e'].items(): out.setdefault(r['policy'], []).append(r)
     return out
 def fig_e2e():
-    E = e2e_by_policy(); P = [('relocate', C3, 'Relocate always'), ('v1', C1, 'Previous graduated (v1)'), ('v2', C2, 'Proposed (v2)')]
+    E = e2e_by_policy(); P = [('relocate', C3, 'Relocate always'), ('v1', C1, 'Baseline'), ('v2', C2, 'REVACOR')]
     fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.1), gridspec_kw=dict(width_ratios=[1.7, 1])); x = np.arange(len(FAM)); w = 0.27
     for k, (p, c, l) in enumerate(P):
         if p not in E: continue

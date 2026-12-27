@@ -25,16 +25,16 @@ def main(out):
     body += [I.H1('Related work')]
     for i, (h, t) in enumerate(A.RELATED): body += [I.H2(f'2.{i + 1} {h}'), P(t)]
     body += [P('In contrast to these studies, which address one stage and seldom verify an error rate on legitimate activity, the present work verifies an error budget at every stage and selects among five responses from measured outcomes [@ciiv,zahoor,confid,koksal,acewarp].')]
-    body += [I.H1('Proposed design'), P(A.METHOD_INTRO)]
-    body += [I.H2('3.1 Admission with a reference digest index'), P(A.ADM[0]),
+    body += [I.H1('Proposed methodology: REVACOR'), P(A.METHOD_INTRO)]
+    body += [I.H2('3.1 Reference-verified admission'), P(A.ADM[0]),
              I.EQ(r'R(v,c)=\alpha^{U}(v)\,\left(I^{U}(v)+\varphi(c)\right),\qquad \max_{v\in F_{fix}(c)} R(v,c)\ge\theta \;\Rightarrow\; \text{refuse}', 1), P(A.ADM2),
-             I.EQ(r'\exists\,k,\,f:\quad d_{img}(k,f)\ne d_{ref}(k,f)', 2), P(A.ADM3), I.FIG(1, os.path.join(HERE, 'fig', 'fig1_architecture.png'), 'Error-budgeted stages, changes of the proposed design (v2) over the previous study (v1) and the Jenkins jobs that execute the study', 10.6)]
-    body += [I.H2('3.2 Detection with a tail extension and sequential confirmation'), P(A.DET[0]),
+             I.EQ(r'\exists\,k,\,f:\quad d_{img}(k,f)\ne d_{ref}(k,f)', 2), P(A.ADM3), I.FIG(1, os.path.join(HERE, 'fig', 'fig1_architecture.png'), 'The REVACOR methodology: preparation phase, error-budgeted operation stages and the Jenkins jobs that execute them', 10.6)]
+    body += [I.H2('3.2 Tail-extended conformal detection and sequential confirmation'), P(A.DET[0]),
              I.EQ(r'p_d(x)=\frac{1+\left|\{i:\ s_d(x_i)\ge s_d(x)\}\right|}{n+1}', 3), P(A.DET2),
              I.EQ(r'\tilde p_d(x)=\zeta\left(1+\xi\,\frac{s_d(x)-u}{\beta}\right)^{-1/\xi},\quad s_d(x)>\max_i s_d(x_i)', 4), P(A.DET3),
              I.EQ(r'T(x)=\frac{1}{m}\sum_{d=1}^{m}\tan\left(\left(0.5-p_d(x)\right)\pi\right),\qquad p(x)=\frac{1}{2}-\frac{\arctan T(x)}{\pi}', 5), P(A.DET4),
              I.EQ(r'S_t=\max\left(0,\ S_{t-1}-\log_{10}p(x_t)-\kappa\right),\qquad \text{confirm if } S_t\ge h', 6), P(A.DET5)]
-    body += [I.H2('3.3 Attribution and a response policy learned from measured outcomes'), P(A.ATTR), P(A.RESP),
+    body += [I.H2('3.3 Attribution and outcome-derived response'), P(A.ATTR), P(A.RESP),
              I.EQ(r'r^{*}(f)=\arg\max_{r\in E_f}\ \bar S(f,r)', 7), P(A.RESP2)]
     body += [I.H1('Testbed and Jenkins automation')]
     for i, (h, t) in enumerate(B.SETUP): body += [I.H2(f'4.{i + 1} {h}'), P(t)]
